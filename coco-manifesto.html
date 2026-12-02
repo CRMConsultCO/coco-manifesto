@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<!--
+  COCO SYSTEMS MANIFESTO v1 · interactive client-scoping wizard · offline · no secrets
+  Companion to coco-codex.html, same visual language. This file is the WORKING TOOL version of
+  client-scoping-manifesto.md (the project doc). The project doc is the source of truth for the
+  rules themselves; this file is where Coco actually scopes a live client against those rules.
+  GUIDE tab = read-only reference (principles, tiering ladder, escalation triggers, handoff template,
+  open items), pulled verbatim from the project doc at build time.
+  SCOPE A CLIENT tab = the interactive part: each client gets a saved workspace (intake answers,
+  tier pick, scope sheet fields, escalation checklist, handoff checklist), stored in this browser
+  only (localStorage). Nothing here is sent anywhere or read back into the project doc automatically
+  — copy the generated Scope Sheet text into the client's own folder/doc by hand.
+  RESYNC: if client-scoping-manifesto.md changes (new tier, new price, new rule), only the GUIDE
+  const block below should be regenerated to match — saved client workspaces are untouched.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COCO.SYS // Manifesto v1</title>
+<script>
+/* ===================== GUIDE DATA (replaced on resync) ===================== */
+const GUIDE = {
+ "principles": [
+  {
+   "name": "Client-owned, always.",
+   "detail": "Domain, data, accounts, and code transfer in full \u2014 no exceptions, no holdback. (client-ownership-promise.md)"
+  },
+  {
+   "name": "Smallest viable system first.",
+   "detail": "Sell the template or the $25\u2013$295 item before proposing a custom build. Nothing on the parked/frozen list (Shop Operating System, PAGE PRO, custom CRM builds) gets pitched until the cash-first bar is cleared for that class of work."
+  },
+  {
+   "name": "Price is decided once, not re-derived per client.",
+   "detail": "Every rate, tier, and the change-order rule already live in Offerings_and_Pricing.md. A quote is a lookup against that table, never a fresh negotiation."
+  },
+  {
+   "name": "Change beyond agreed scope is a change order, not a conversation.",
+   "detail": "Standing rule: normal rate +15%, quoted in writing before the work starts, client-facing name \u201cchange-order fee.\u201d Handled case-by-case via a new invoice, not by re-opening the original quote."
+  },
+  {
+   "name": "Care-tier upsell is offered once, never pushed.",
+   "detail": "Mentioned at handoff, stated plainly, dropped if declined. No second ask on the same delivery."
+  },
+  {
+   "name": "The decision log is the only place prices change.",
+   "detail": "If a prospect's situation seems to need an exception, that's an escalation, not an on-the-spot call."
+  }
+ ],
+ "intake": [
+  {
+   "q": "What's the actual problem, in their words?",
+   "why": "Separates \u201cwants a link page\u201d from \u201cwants more bookings\u201d \u2014 different tiers, same person"
+  },
+  {
+   "q": "What do they already have? (domain, socials, POS, booking tool, existing site)",
+   "why": "Determines template-fit vs. custom, and who owns what today"
+  },
+  {
+   "q": "Who decides and who pays?",
+   "why": "One-person shop vs. owner + manager changes nothing about price, but changes who signs off"
+  },
+  {
+   "q": "Timeline \u2014 is there a date this has to exist by?",
+   "why": "Rush fee (+$15/24hr) is a menu item, not a favor"
+  },
+  {
+   "q": "Any data involved beyond names/contact info? (payments, health, legal, employee records)",
+   "why": "Triggers escalation regardless of price"
+  },
+  {
+   "q": "Which locked-menu item fits, read back to them in plain terms",
+   "why": "Keeps the quote anchored to the table, not improvised"
+  }
+ ],
+ "tiers": [
+  {
+   "tier": "0 \u2014 Template",
+   "examples": "Link Check ($1), Quick Page ($25), Flyer ($15\u2013$20), Link page ($50)",
+   "scope_sheet": "No \u2014 the menu line is the scope",
+   "attorney": "No",
+   "care": "Yes, mention once (Supporter $1/mo, Care $25/mo)"
+  },
+  {
+   "tier": "1 \u2014 Custom-light",
+   "examples": "Custom page (from $150), one-page business site (from $295), GBP cleanup ($125), review tools ($95\u2013$195), booking ($295)",
+   "scope_sheet": "Yes \u2014 Scope Sheet, one page",
+   "attorney": "No",
+   "care": "Yes (Care $25/mo or Full service $50/mo)"
+  },
+  {
+   "tier": "2 \u2014 System build",
+   "examples": "Studio Check ($195, CRM-lane only, off public menu)",
+   "scope_sheet": "Yes, plus written SOW",
+   "attorney": "\u26a0 Per backlog item 16a, already required before the first real build of this tier, independent of dollar size",
+   "care": "Yes (Priority $100/mo or a retainer)"
+  },
+  {
+   "tier": "3 \u2014 Bespoke / large",
+   "examples": "Shop Operating System ($3,995, currently parked \u2014 don't quote), anything custom-quoted above Tier 2, multi-location, or recurring retainer",
+   "scope_sheet": "Yes, SOW + Scope Sheet",
+   "attorney": "Yes, mandatory (see Escalation)",
+   "care": "Yes, retainer-tier by default"
+  }
+ ],
+ "escalation": [
+  {
+   "trigger": "Intake question #5 flags sensitive data (payments, health, legal, employee records)",
+   "action": "Stop. Attorney review before quoting, regardless of tier or price."
+  },
+  {
+   "trigger": "\u26a0 Quote size \u2014 proposed test, needs Coco's one-line confirm or adjustment: Tier 2+, OR a single quote over $500, OR any retainer/recurring contract",
+   "action": "Attorney review before the SOW goes out. Below that line, Coco's judgment governs case-by-case \u2014 review isn't the default, it's the exception."
+  },
+  {
+   "trigger": "Prospect pushes back on a locked-menu price",
+   "action": "Hold the line or flag to the decision log \u2014 never improvise a discount mid-conversation."
+  },
+  {
+   "trigger": "Client conduct concerns (right-to-refuse situations)",
+   "action": "\u26a0 The right-to-refuse clause itself is still unwritten (backlog item 16a, pending attorney language). Until it exists: Coco has final say, no client is owed a reason."
+  },
+  {
+   "trigger": "Anything that would require touching the parked/frozen build list",
+   "action": "Does not get quoted. Full stop, regardless of how good the lead is, until the cash-first bar for that class of work is cleared."
+  }
+ ],
+ "handoff_template": [
+  "Domain registered in the client's own name/account \u2014 confirmed, not assumed",
+  "All accounts (hosting, billing, dashboards) created in client's name",
+  "Data/export access demonstrated to the client, not just stated",
+  "Full code delivered, full rights transferred",
+  "client-ownership-promise.md sent and acknowledged \u2014 note: this doc is still DRAFT, not yet sent to a real client; finalize wording before first real use",
+  "Care-tier mentioned once, plainly, not pushed",
+  "Final payment collected and logged in the revenue tracker the same day",
+  "Permission asked (and logged) for using this client's work in COCO's own marketing, per the 11/29 decision \u2014 ask at delivery, not after",
+  "Scope Sheet filed in the client's folder as the permanent record of what was actually sold"
+ ],
+ "folder_structure": "/Clients/<client-name>/\n  01-intake-notes.md        (intake answers, verbatim where possible)\n  02-scope-sheet.md         (filled in)\n  03-quote-invoice.pdf      (from Stripe/PayPal/Venmo per current payment rail)\n  04-delivery-assets/       (code, exports, credentials handed over)\n  05-ownership-promise.md   (signed/acknowledged copy)\n  06-care-plan.md           (if opted in \u2014 tier, start date, renewal terms)\n\nLives in Google Drive under \"01 - Clients & Revenue\".",
+ "open_items": [
+  "Confirm or adjust the attorney-review size test ($500 / Tier 2+ / any retainer).",
+  "Decide when client-ownership-promise.md actually gets signed off and sent (contract stage vs. delivery stage).",
+  "Confirm the Oct 31 menu lock should just be treated as \u201cstill in effect, no changes\u201d rather than formally re-logged."
+ ],
+ "why": "Four months, one real sale (BnP, $110 quoted). That's not a pricing problem or a tooling problem \u2014 every engagement so far has been scoped out loud, from scratch, under pressure, which is also exactly how the 11/30 domain fire turned into an hours-long argument instead of a 10-minute fix. This doc is the fixed reference so scoping a client stops being a live negotiation with yourself and starts being a lookup. It fixes process friction, not pipeline volume \u2014 lead volume and outreach cadence are already running systems (lead-tracking-sop.md); this is what happens after a lead says yes."
+};
+const GUIDE_SYNCED = "2026-11-30T23:58-07:00";
+/* =================== END GUIDE DATA (UI code below) ====================== */
+</script>
+<style>
+  :root {
+    --bg: #050705; --panel: #08100a; --line: #1d3a24; --g: #36f075; --g2: #8dffb4; --dim: #4f8a60;
+    --amber: #ffcf5a; --red: #ff6b6b; --blue: #6fd6ff;
+    --mono: Consolas, "DejaVu Sans Mono", "Lucida Console", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #0b1a0f 0%, var(--bg) 70%);
+    color: var(--g); font: 14px/1.45 var(--mono);
+    text-shadow: 0 0 6px rgba(54,240,117,0.35);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-shadow: inherit; }
+
+  header { padding: 10px 16px 6px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  .brand { font-weight: 700; letter-spacing: 0.12em; }
+  .brand small { color: var(--dim); font-weight: 400; letter-spacing: 0.04em; margin-left: 8px; }
+  .xp { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px; }
+  .xp .bar { flex: 1; height: 12px; border: 1px solid var(--g); position: relative; background: #031006; }
+  .xp .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--g); box-shadow: 0 0 10px var(--g); }
+  .xp .lbl { white-space: nowrap; color: var(--g2); }
+
+  nav.tabs { display: flex; gap: 2px; padding: 8px 16px 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav.tabs button { padding: 6px 14px; letter-spacing: 0.14em; border: 1px solid transparent; border-bottom: 0; color: var(--dim); white-space: nowrap; }
+  nav.tabs button.on { color: var(--bg); background: var(--g); text-shadow: none; border-color: var(--g); }
+  nav.tabs .hint { margin-left: auto; color: var(--dim); font-size: 12px; align-self: center; white-space: nowrap; padding-left: 12px; }
+  nav.subs { display: flex; gap: 14px; padding: 8px 16px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
+  nav.subs button { color: var(--dim); padding: 2px 0; }
+  nav.subs button.on { color: var(--g); border-bottom: 2px solid var(--g); }
+  .search { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .search input { background: #031006; border: 1px solid var(--line); color: var(--g); font: inherit; padding: 4px 8px; width: 220px; outline: none; }
+  .search input:focus { border-color: var(--g); }
+
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 40%) 1fr; }
+  .list { overflow-y: auto; border-right: 1px solid var(--line); padding: 6px 0; }
+  .grp { padding: 10px 16px 4px; color: var(--amber); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .item { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; padding: 5px 16px; }
+  .item .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .m { color: var(--dim); font-size: 12px; white-space: nowrap; }
+  .item.sel { background: var(--g); color: var(--bg); text-shadow: none; }
+  .item.sel .m { color: #0b2a14; }
+  .item:hover:not(.sel) { background: rgba(54,240,117,0.08); }
+  .empty { padding: 16px; color: var(--dim); }
+
+  .detail { overflow-y: auto; padding: 16px 22px 28px; }
+  .detail h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: 0.04em; color: var(--g2); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+  .chip { border: 1px solid var(--g); padding: 0 6px; font-size: 12px; }
+  .chip.done { border-color: var(--g); color: var(--g); }
+  .chip.active, .chip.doing { border-color: var(--amber); color: var(--amber); }
+  .chip.locked, .chip.inbox { border-color: var(--dim); color: var(--dim); }
+  .chip.blocked { border-color: var(--red); color: var(--red); }
+  table.kv { border-collapse: collapse; width: 100%; margin: 6px 0 12px; }
+  table.kv td { border-top: 1px dashed var(--line); padding: 6px 8px 6px 0; vertical-align: top; }
+  table.kv td:first-child { color: var(--dim); width: 34%; white-space: nowrap; padding-right: 14px; }
+  .detail ul { margin: 6px 0 12px 18px; padding: 0; }
+  .detail li { margin: 3px 0; }
+  .detail p { margin: 6px 0 12px; }
+  .detail code { color: var(--blue); word-break: break-all; }
+  .meter { height: 10px; border: 1px solid var(--g); margin: 4px 0 2px; position: relative; }
+  .meter i { position: absolute; inset: 0 auto 0 0; background: var(--g); }
+  .note { color: var(--dim); font-size: 12px; }
+
+  footer { border-top: 1px solid var(--line); padding: 6px 16px; color: var(--dim); font-size: 12px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer .resetbtn { margin-left: auto; color: var(--dim); text-decoration: underline; text-decoration-style: dotted; }
+  footer .resetbtn:hover { color: var(--red); }
+
+  header .xp#qxp { min-width: 180px; }
+  .markbtn { display: inline-block; margin: 4px 0 2px; padding: 4px 12px; border: 1px solid var(--g); color: var(--g); }
+  .markbtn:hover { background: var(--g); color: var(--bg); }
+  .chip.done { border-color: var(--g); color: var(--g); background: rgba(54,240,117,0.1); }
+  .mynote { width: 100%; background: #031006; border: 1px solid var(--line); color: var(--g); font: inherit; padding: 6px 8px; margin-top: 4px; resize: vertical; outline: none; }
+  .mynote:focus { border-color: var(--g); }
+
+  .banner { border: 1px solid var(--g); padding: 10px 12px; margin: 0 0 14px; font-weight: 700; }
+  .banner.red { border-color: var(--red); color: var(--red); }
+  .banner.amber { border-color: var(--amber); color: var(--amber); }
+  .banner.green { border-color: var(--g); color: var(--g); }
+  .field-label { color: var(--g2); margin: 14px 0 2px; font-size: 13px; }
+  .field-hint { color: var(--dim); font-size: 12px; margin: 0 0 4px; }
+  .tierbtn { display: inline-block; margin: 2px 6px 10px 0; padding: 4px 12px; border: 1px solid var(--dim); color: var(--dim); }
+  .tierbtn.sel { border-color: var(--g); color: var(--g); background: rgba(54,240,117,0.1); }
+  .checkrow { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; cursor: pointer; }
+  .checkrow input { margin-top: 3px; }
+  .pct { color: var(--dim); }
+  .newbtn { display: block; width: 100%; text-align: left; padding: 8px 16px; border-bottom: 1px dashed var(--line); color: var(--amber); }
+  .newbtn:hover { background: rgba(255,207,90,0.08); }
+  .delx { float: right; color: var(--dim); padding: 0 4px; }
+  .delx:hover { color: var(--red); }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; grid-template-rows: minmax(150px, 38vh) 1fr; }
+    .list { border-right: 0; border-bottom: 1px solid var(--line); }
+    .search { margin-left: 0; width: 100%; }
+    .search input { flex: 1; width: auto; }
+    nav.tabs .hint { display: none; }
+    .xp { flex-wrap: wrap; }
+    .xp .bar { order: 3; flex: 1 1 100%; }
+    .xp .lbl { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">COCO.SYS // MANIFESTO<small>v1 · interactive</small></div>
+  <div class="xp" id="xp"></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<nav class="subs" id="subs"></nav>
+<main>
+  <div class="list" id="list" role="listbox" aria-label="Entries"></div>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+<footer id="foot"></footer>
+<script>
+(function () {
+  "use strict";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const kv = pairs => "<table class=\"kv\">" + pairs.filter(p => p[1] != null && p[1] !== "").map(p => "<tr><td>" + esc(p[0]) + "</td><td>" + (p[2] ? p[1] : esc(p[1])) + "</td></tr>").join("") + "</table>";
+  const chip = (txt, cls) => txt ? "<span class=\"chip " + esc(cls || String(txt).toLowerCase().replace(/[^a-z]/g, "")) + "\">" + esc(txt) + "</span>" : "";
+  const ul = arr => "<ul>" + arr.map(b => "<li>" + esc(b) + "</li>").join("") + "</ul>";
+  const item = (o) => Object.assign({ text: [o.title, o.meta, o.group].join(" ") }, o);
+
+  /* ---------- GUIDE: read-only reference, built from the GUIDE data block ---------- */
+  const G = {
+    "Why this exists": () => [item({ id: "why", title: "Why this exists", meta: "", html: "<h2>Why this exists</h2><p>" + esc(GUIDE.why) + "</p>" })],
+    "Principles": () => GUIDE.principles.map((p, i) => item({ id: "pr" + i, title: p.name, meta: "", html: "<h2>" + esc(p.name) + "</h2><p>" + esc(p.detail) + "</p>", text: p.name + " " + p.detail })),
+    "Intake Questions": () => GUIDE.intake.map((q, i) => item({ id: "iq" + i, title: "#" + (i + 1) + " " + q.q, meta: "", html: "<h2>" + esc(q.q) + "</h2><p class=\"note\">Why: " + esc(q.why) + "</p>", text: q.q + " " + q.why })),
+    "Tiering Ladder": () => GUIDE.tiers.map((t, i) => item({ id: "ti" + i, title: t.tier, meta: "", html: "<h2>" + esc(t.tier) + "</h2>" + kv([["Examples", t.examples], ["Scope sheet?", t.scope_sheet], ["Attorney review?", t.attorney], ["Care offered?", t.care]]), text: [t.tier, t.examples, t.attorney].join(" ") })),
+    "Escalation Triggers": () => GUIDE.escalation.map((e, i) => item({ id: "es" + i, title: e.trigger, meta: "", html: "<h2>" + esc(e.trigger) + "</h2><p>" + esc(e.action) + "</p>", text: e.trigger + " " + e.action })),
+    "Handoff Template": () => [item({ id: "ho", title: "Handoff checklist (template)", meta: GUIDE.handoff_template.length + " items", html: "<h2>Handoff checklist (template)</h2>" + ul(GUIDE.handoff_template) + "<p class=\"note\">A live, checkable copy of this lives per-client under SCOPE A CLIENT → Handoff.</p>" })],
+    "Client Folder": () => [item({ id: "cf", title: "New Client Folder structure", meta: "", html: "<h2>New Client Folder structure</h2><pre style=\"white-space:pre-wrap;color:var(--g2);background:#031006;border:1px solid var(--line);padding:10px;margin:0 0 12px\">" + esc(GUIDE.folder_structure) + "</pre>" })],
+    "Open Items": () => [item({ id: "oi", title: "Open items (need Coco's one-liner)", meta: GUIDE.open_items.length, html: "<h2>Open items — one line each closes these</h2>" + ul(GUIDE.open_items) })]
+  };
+
+  /* ---------- SCOPE A CLIENT: interactive per-client workspace, saved to localStorage ---------- */
+  const STORE_KEY = "cocoManifestoClients";
+  function loadClients() {
+    try { const raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
+  }
+  function saveClients() { try { localStorage.setItem(STORE_KEY, JSON.stringify(CLIENTS)); } catch (e) { /* per-viewer only */ } }
+  let CLIENTS = loadClients();
+  let activeId = CLIENTS.length ? CLIENTS[0].id : null;
+
+  function blankClient(name) {
+    return {
+      id: "c" + Date.now() + Math.floor(Math.random() * 1000),
+      name: name, createdAt: new Date().toISOString().slice(0, 10),
+      intake: ["", "", "", "", "", ""],
+      tier: "",
+      scope: { included: "", notIncluded: "", total: "", delivery: "", rush: false, sourceOfTruth: "" },
+      escalation: { sensitiveData: false, bigQuoteOrTier2: false, retainer: false, pushback: false, conduct: false, notes: "" },
+      handoff: GUIDE.handoff_template.map(() => false)
+    };
+  }
+
+  function clientScore(c) {
+    let done = 0, total = 6 + 1 + 5 + GUIDE.handoff_template.length;
+    done += c.intake.filter(a => a && a.trim()).length;
+    if (c.tier) done += 1;
+    done += ["included", "notIncluded", "total", "delivery", "sourceOfTruth"].filter(k => c.scope[k] && String(c.scope[k]).trim()).length;
+    done += c.handoff.filter(Boolean).length;
+    return { done, total };
+  }
+  function clientLevel(c) { return 1 + Math.floor(clientScore(c).done / 5); }
+
+  function renderXP() {
+    const c = CLIENTS.find(x => x.id === activeId);
+    const xp = document.getElementById("xp");
+    if (!c) { xp.innerHTML = "<span class=\"lbl\">No client selected — pick or create one under SCOPE A CLIENT</span>"; return; }
+    const sc = clientScore(c);
+    const pct = Math.max(2, Math.min(100, (sc.done / sc.total) * 100));
+    xp.innerHTML = "<span class=\"lbl\">" + esc(c.name) + " · " + sc.done + "/" + sc.total + "</span><div class=\"bar\"><i style=\"width:" + pct + "%\"></i></div><span class=\"lbl\">LEVEL " + clientLevel(c) + "</span>";
+  }
+
+  /* ---------- shared state + render ---------- */
+  const TABS = ["GUIDE", "SCOPE A CLIENT"];
+  const SCOPE_SECTIONS = ["Intake", "Tier", "Scope Sheet", "Escalation", "Handoff"];
+  const S = { tab: 0, sub: {}, sel: {}, q: "" };
+  const el = id => document.getElementById(id);
+  let current = [];
+
+  function subsOf(t) { return t === 0 ? Object.keys(G) : SCOPE_SECTIONS; }
+  function subName() { const t = S.tab; return subsOf(t)[S.sub[t] || 0]; }
+  function key() { return TABS[S.tab] + "/" + subName(); }
+
+  function guideItemHtml(it) { return it ? it.html : "<p class=\"note\">Nothing selected.</p>"; }
+
+  function fieldBlock(label, hint, value, dataAttr, multiline) {
+    const tag = multiline
+      ? "<textarea class=\"mynote\" data-field=\"" + dataAttr + "\" rows=\"3\">" + esc(value) + "</textarea>"
+      : "<input class=\"mynote\" type=\"text\" data-field=\"" + dataAttr + "\" value=\"" + esc(value) + "\">";
+    return "<div class=\"field-label\">" + esc(label) + "</div>" + (hint ? "<div class=\"field-hint\">" + esc(hint) + "</div>" : "") + tag;
+  }
+
+  function renderScopeDetail() {
+    const c = CLIENTS.find(x => x.id === activeId);
+    if (!c) return "<p class=\"note\">Pick a client on the left, or add a new one.</p>";
+    const section = subName();
+    if (section === "Intake") {
+      return "<h2>Intake — " + esc(c.name) + "</h2>" +
+        GUIDE.intake.map((q, i) => fieldBlock("#" + (i + 1) + " " + q.q, q.why, c.intake[i], "intake:" + i, true)).join("");
+    }
+    if (section === "Tier") {
+      return "<h2>Tier — " + esc(c.name) + "</h2>" +
+        GUIDE.tiers.map((t, i) => "<button class=\"tierbtn" + (c.tier === String(i) ? " sel" : "") + "\" data-tier=\"" + i + "\">" + esc(t.tier) + "</button>").join("") +
+        (c.tier ? kv([["Examples", GUIDE.tiers[+c.tier].examples], ["Scope sheet?", GUIDE.tiers[+c.tier].scope_sheet], ["Attorney review?", GUIDE.tiers[+c.tier].attorney], ["Care offered?", GUIDE.tiers[+c.tier].care]]) : "<p class=\"note\">No tier picked yet.</p>");
+    }
+    if (section === "Scope Sheet") {
+      const sc = c.scope;
+      const text = "COCO SYSTEMS — SCOPE SHEET\n\n" +
+        "Client: " + c.name + "    Date: " + new Date().toISOString().slice(0, 10) + "\n" +
+        "Tier: " + (c.tier ? GUIDE.tiers[+c.tier].tier : "(not picked)") + "\n\n" +
+        "WHAT'S INCLUDED\n" + (sc.included || "(fill in)") + "\n\n" +
+        "WHAT'S NOT INCLUDED\n" + (sc.notIncluded || "(fill in)") + "\n\n" +
+        "PRICE & TERMS\n" + "Total: " + (sc.total || "$___") + "   Deposit: 50% if ≥$100, else 100% up front\n" +
+        "Change-order rate if scope grows: standard rate +15%, quoted in writing before work starts\n" +
+        "Domain registered in: client's name, always\n" +
+        (sc.rush ? "Rush fee applied: yes (+$15/24hr)\n" : "") +
+        "\nTIMELINE\nTarget delivery: " + (sc.delivery || "___") + "\n\n" +
+        "DATA SOURCE OF TRUTH\n" + (sc.sourceOfTruth || "(fill in)") + "\n\n" +
+        "SIGN-OFF\nClient initials/signature: ___   Coco: ___";
+      return "<h2>Scope Sheet — " + esc(c.name) + "</h2>" +
+        fieldBlock("What's included", "Pulled verbatim from Offerings_and_Pricing.md — no paraphrasing a price.", sc.included, "scope:included", true) +
+        fieldBlock("What's NOT included", "Explicitly name anything adjacent the client might assume is included.", sc.notIncluded, "scope:notIncluded", true) +
+        fieldBlock("Total price", "e.g. $295", sc.total, "scope:total", false) +
+        fieldBlock("Target delivery", "e.g. 2026-12-10", sc.delivery, "scope:delivery", false) +
+        fieldBlock("Data source of truth", "Which system is authoritative for this client's data post-launch.", sc.sourceOfTruth, "scope:sourceOfTruth", true) +
+        "<label class=\"checkrow\"><input type=\"checkbox\" data-field=\"scope:rush\" " + (sc.rush ? "checked" : "") + "> Rush fee applies (+$15/24hr)</label>" +
+        "<div class=\"field-label\" style=\"margin-top:18px\">Generated Scope Sheet (copy into the client's folder)</div>" +
+        "<textarea class=\"mynote\" id=\"scopeOut\" rows=\"14\" readonly>" + esc(text) + "</textarea>" +
+        "<button class=\"markbtn\" id=\"copyScope\">Select all — then Ctrl/Cmd+C to copy</button>";
+    }
+    if (section === "Escalation") {
+      const es = c.escalation;
+      let banner = "<div class=\"banner green\">No escalation triggers checked — proceed per the normal tier process.</div>";
+      if (es.sensitiveData) banner = "<div class=\"banner red\">STOP — attorney review required before quoting, regardless of tier or price.</div>";
+      else if (es.bigQuoteOrTier2 || es.retainer || c.tier === "2" || c.tier === "3") banner = "<div class=\"banner amber\">⚠ Proposed test says attorney review before the SOW goes out — this threshold is still unconfirmed by Coco, treat as a flag, not an automatic rule.</div>";
+      else if (es.pushback) banner = "<div class=\"banner amber\">Hold the line or flag to the decision log — never improvise a discount mid-conversation.</div>";
+      else if (es.conduct) banner = "<div class=\"banner amber\">The right-to-refuse clause is still unwritten (backlog 16a). Coco has final say meanwhile.</div>";
+      return "<h2>Escalation — " + esc(c.name) + "</h2>" + banner +
+        "<label class=\"checkrow\"><input type=\"checkbox\" data-field=\"esc:sensitiveData\" " + (es.sensitiveData ? "checked" : "") + "> Sensitive data involved (payments, health, legal, employee records)</label>" +
+        "<label class=\"checkrow\"><input type=\"checkbox\" data-field=\"esc:bigQuoteOrTier2\" " + (es.bigQuoteOrTier2 ? "checked" : "") + "> Quote is over $500 or this is Tier 2+ (proposed threshold, unconfirmed)</label>" +
+        "<label class=\"checkrow\"><input type=\"checkbox\" data-field=\"esc:retainer\" " + (es.retainer ? "checked" : "") + "> Any retainer / recurring contract</label>" +
+        "<label class=\"checkrow\"><input type=\"checkbox\" data-field=\"esc:pushback\" " + (es.pushback ? "checked" : "") + "> Prospect is pushing back on a locked-menu price</label>" +
+        "<label class=\"checkrow\"><input type=\"checkbox\" data-field=\"esc:conduct\" " + (es.conduct ? "checked" : "") + "> Client conduct concerns</label>" +
+        fieldBlock("Notes", "", es.notes, "esc:notes", true);
+    }
+    if (section === "Handoff") {
+      return "<h2>Handoff — " + esc(c.name) + "</h2>" +
+        GUIDE.handoff_template.map((h, i) => "<label class=\"checkrow\"><input type=\"checkbox\" data-handoff=\"" + i + "\" " + (c.handoff[i] ? "checked" : "") + "> " + esc(h) + "</label>").join("");
+    }
+    return "";
+  }
+
+  function renderScopeList() {
+    const q = S.q.trim().toLowerCase();
+    const rows = CLIENTS.filter(c => !q || c.name.toLowerCase().includes(q));
+    let html = "<button class=\"newbtn\" id=\"newClient\">+ NEW CLIENT</button>";
+    rows.forEach(c => {
+      const sc = clientScore(c);
+      html += "<button class=\"item" + (c.id === activeId ? " sel" : "") + "\" data-client=\"" + c.id + "\" role=\"option\">" +
+        "<span class=\"t\">" + esc(c.name) + "</span><span class=\"m pct\">" + sc.done + "/" + sc.total + " <span class=\"delx\" data-delclient=\"" + c.id + "\">✕</span></span></button>";
+    });
+    el("list").innerHTML = html || "<div class=\"empty\">No clients yet.</div>";
+  }
+
+  function render() {
+    el("tabs").innerHTML = TABS.map((t, i) => "<button data-tab=\"" + i + "\" class=\"" + (i === S.tab ? "on" : "") + "\">" + t + "</button>").join("") +
+      "<span class=\"hint\">Q/E tabs · A/D sub-tabs · / search</span>";
+    const subs = subsOf(S.tab);
+    el("subs").innerHTML = subs.map((s, i) => "<button data-sub=\"" + i + "\" class=\"" + (i === (S.sub[S.tab] || 0) ? "on" : "") + "\">" + s + "</button>").join("") +
+      "<label class=\"search\">" + (S.tab === 0 ? "SEARCH" : "FILTER CLIENTS") + " <input id=\"q\" type=\"search\" placeholder=\"" + (S.tab === 0 ? "filter this tab…" : "filter clients…") + "\" value=\"" + esc(S.q) + "\"></label>";
+
+    if (S.tab === 0) {
+      const all = G[subName()]();
+      const q = S.q.trim().toLowerCase();
+      current = q ? all.filter(it => it.text.toLowerCase().includes(q)) : all;
+      if (!current.some(it => it.id === S.sel[key()])) S.sel[key()] = current.length ? current[0].id : null;
+      let html = "";
+      current.forEach(it => {
+        html += "<button class=\"item" + (it.id === S.sel[key()] ? " sel" : "") + "\" data-id=\"" + esc(it.id) + "\" role=\"option\"><span class=\"t\">" + esc(it.title) + "</span><span class=\"m\">" + esc(it.meta || "") + "</span></button>";
+      });
+      el("list").innerHTML = html || "<div class=\"empty\">No entries match \"" + esc(S.q) + "\".</div>";
+      const sel = current.find(it => it.id === S.sel[key()]);
+      el("detail").innerHTML = guideItemHtml(sel);
+      el("foot").innerHTML = "<span>GUIDE SYNCED: " + esc(GUIDE_SYNCED) + "</span><span>Source: client-scoping-manifesto.md (project doc is authoritative)</span>";
+    } else {
+      renderScopeList();
+      el("detail").innerHTML = renderScopeDetail();
+      const c = CLIENTS.find(x => x.id === activeId);
+      el("foot").innerHTML = "<span>" + CLIENTS.length + " client" + (CLIENTS.length === 1 ? "" : "s") + " saved in this browser</span><span>Nothing here is sent anywhere — copy the Scope Sheet text out by hand</span>" +
+        (c ? "<button class=\"resetbtn\" id=\"resetClient\">clear " + esc(c.name) + "'s workspace</button>" : "");
+    }
+
+    const qi = el("q");
+    qi.addEventListener("input", e => { S.q = e.target.value; const pos = e.target.selectionStart; render(); const n = el("q"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
+    el("detail").querySelectorAll("[data-field]").forEach(f => {
+      const handler = e => {
+        const [group, key2] = f.dataset.field.split(":");
+        const c = CLIENTS.find(x => x.id === activeId);
+        if (!c) return;
+        const val = f.type === "checkbox" ? f.checked : f.value;
+        if (group === "intake") c.intake[+key2] = val;
+        else if (group === "scope") c.scope[key2] = val;
+        else if (group === "esc") c.escalation[key2] = val;
+        saveClients();
+        if (f.type === "checkbox") render(); else renderXP();
+      };
+      f.addEventListener(f.tagName === "INPUT" && f.type === "checkbox" ? "change" : "change", handler);
+    });
+    const copyBtn = el("copyScope");
+    if (copyBtn) copyBtn.addEventListener("click", () => {
+      const ta = el("scopeOut"); ta.focus(); ta.select();
+      try { document.execCommand("copy"); copyBtn.textContent = "Copied (or selected — press Ctrl/Cmd+C if not)"; }
+      catch (e) { copyBtn.textContent = "Selected — press Ctrl/Cmd+C to copy"; }
+    });
+    const resetBtn = el("resetClient");
+    if (resetBtn) resetBtn.addEventListener("click", () => {
+      const c = CLIENTS.find(x => x.id === activeId);
+      if (c && confirm("Clear everything saved for " + c.name + "? This can't be undone.")) {
+        const fresh = blankClient(c.name); fresh.id = c.id; fresh.createdAt = c.createdAt;
+        CLIENTS = CLIENTS.map(x => x.id === c.id ? fresh : x); saveClients(); render();
+      }
+    });
+    renderXP();
+    const s = el("list").querySelector(".item.sel"); if (s) s.scrollIntoView({ block: "nearest" });
+  }
+
+  function setTab(i) { S.tab = (i + TABS.length) % TABS.length; S.q = ""; render(); }
+  function setSub(i) { const n = subsOf(S.tab).length; S.sub[S.tab] = (i + n) % n; render(); }
+
+  document.addEventListener("click", e => {
+    const nc = e.target.closest("#newClient");
+    if (nc) {
+      const name = prompt("Client or lead name:");
+      if (name && name.trim()) { const c = blankClient(name.trim()); CLIENTS.push(c); activeId = c.id; saveClients(); render(); }
+      return;
+    }
+    const del = e.target.closest("[data-delclient]");
+    if (del) {
+      const id = del.dataset.delclient;
+      const c = CLIENTS.find(x => x.id === id);
+      if (c && confirm("Delete " + c.name + " entirely? This can't be undone.")) {
+        CLIENTS = CLIENTS.filter(x => x.id !== id);
+        if (activeId === id) activeId = CLIENTS.length ? CLIENTS[0].id : null;
+        saveClients(); render();
+      }
+      return;
+    }
+    const cl = e.target.closest("[data-client]");
+    if (cl) { activeId = cl.dataset.client; render(); return; }
+    const tb = e.target.closest("[data-tier]");
+    if (tb) { const c = CLIENTS.find(x => x.id === activeId); if (c) { c.tier = tb.dataset.tier; saveClients(); render(); } return; }
+    const ho = e.target.closest("[data-handoff]");
+    if (ho) { const c = CLIENTS.find(x => x.id === activeId); if (c) { const i = +ho.dataset.handoff; c.handoff[i] = !c.handoff[i]; saveClients(); render(); } return; }
+    const t = e.target.closest("[data-tab]"); if (t) return setTab(+t.dataset.tab);
+    const s = e.target.closest("[data-sub]"); if (s) return setSub(+s.dataset.sub);
+    const it = e.target.closest(".item[data-id]"); if (it) { S.sel[key()] = it.dataset.id; render(); }
+  });
+
+  document.addEventListener("keydown", e => {
+    const typing = document.activeElement && (document.activeElement.id === "q" || ["TEXTAREA", "INPUT"].includes(document.activeElement.tagName));
+    if (typing) { if (e.key === "Escape" && document.activeElement.id === "q") { S.q = ""; render(); el("q").blur(); } return; }
+    const k = e.key.toLowerCase();
+    if (k === "q" || e.key === "ArrowLeft") return setTab(S.tab - 1);
+    if (k === "e" || e.key === "ArrowRight") return setTab(S.tab + 1);
+    if (k === "a") return setSub((S.sub[S.tab] || 0) - 1);
+    if (k === "d") return setSub((S.sub[S.tab] || 0) + 1);
+    if (e.key === "1" || e.key === "2") return setTab(+e.key - 1);
+    if (e.key === "/") { e.preventDefault(); const n = el("q"); if (n) n.focus(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
