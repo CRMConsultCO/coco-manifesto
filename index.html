@@ -132,19 +132,36 @@ const GUIDE = {
   "Full code delivered, full rights transferred",
   "client-ownership-promise.md sent and acknowledged \u2014 note: this doc is still DRAFT, not yet sent to a real client; finalize wording before first real use",
   "Care-tier mentioned once, plainly, not pushed",
-  "Final payment collected and logged in the revenue tracker the same day",
+  "Final payment collected and logged the same day (the revenue tracker Sheet is locked with Workspace as of 12/17; see Open Items for where to log it meanwhile)",
   "Permission asked (and logged) for using this client's work in COCO's own marketing, per the 11/29 decision \u2014 ask at delivery, not after",
   "Scope Sheet filed in the client's folder as the permanent record of what was actually sold"
  ],
- "folder_structure": "/Clients/<client-name>/\n  01-intake-notes.md        (intake answers, verbatim where possible)\n  02-scope-sheet.md         (filled in)\n  03-quote-invoice.pdf      (from Stripe/PayPal/Venmo per current payment rail)\n  04-delivery-assets/       (code, exports, credentials handed over)\n  05-ownership-promise.md   (signed/acknowledged copy)\n  06-care-plan.md           (if opted in \u2014 tier, start date, renewal terms)\n\nLives in Google Drive under \"01 - Clients & Revenue\".",
+ "folder_structure": "/Clients/<client-name>/\n  01-intake-notes.md        (intake answers, verbatim where possible)\n  02-scope-sheet.md         (filled in)\n  03-quote-invoice.pdf      (from Stripe/PayPal/Venmo per current payment rail)\n  04-delivery-assets/       (code, exports, credentials handed over)\n  05-ownership-promise.md   (signed/acknowledged copy)\n  06-care-plan.md           (if opted in \u2014 tier, start date, renewal terms)\n\nLives in Google Drive under \"01 - Clients & Revenue\". While Workspace is suspended (12/17), keep it in the private GitHub repo or on the laptop instead (Codex \u2192 OPS \u2192 Files and templates).",
  "open_items": [
   "Confirm or adjust the attorney-review size test ($500 / Tier 2+ / any retainer).",
   "Decide when client-ownership-promise.md actually gets signed off and sent (contract stage vs. delivery stage).",
-  "Confirm the Oct 31 menu lock should just be treated as \u201cstill in effect, no changes\u201d rather than formally re-logged."
+  "Confirm the Oct 31 menu lock should just be treated as \u201cstill in effect, no changes\u201d rather than formally re-logged.",
+  "Decide where payments get logged while the revenue tracker Sheet is locked with Workspace (12/17)."
  ],
+ "ai": {
+  "split": [
+   ["Claude (chats and projects)", "Runs this same flow with the coco-client-scoping account skill: intake, tier, scope sheet, escalation, and handoff. Prices come from Offerings_and_Pricing.md, never from memory."],
+   ["Duet, Clients channel", "Tracks each client\u2019s next step, what they\u2019re owed, and what\u2019s owed to COCO Systems. Drafts only; never contacts a client."],
+   ["Coco", "Sends the scope sheet, collects the deposit, signs, and delivers. Nothing goes to a client without Coco\u2019s yes."]
+  ],
+  "skill": "coco-client-scoping is an account skill (added 12/17). In any Claude chat or in Duet, ask it to scope a client and it walks the same five steps as SCOPE A CLIENT, then hands back a filled scope sheet and a list of flags. Use it to draft from a call or a voice note; use this page as the checkable record.",
+  "rules": [
+   "Nothing goes to a client without Coco\u2019s yes.",
+   "Client-facing, legal, and payment text says \"COCO Systems\" or \"COCO Systems LLC.\"",
+   "A concept or demo is never called a client.",
+   "Any money number comes with the record it came from.",
+   "Prices, fees, and terms come only from Offerings_and_Pricing.md and the decision log."
+  ],
+  "status": "Google Drive, Gmail, and Calendar sit behind the suspended Workspace (12/17). Until it\u2019s back, client folders live in the private GitHub repo or on the laptop, and Duet can\u2019t see client email or calls. Its Clients channel works from Notion and what Coco tells it."
+ },
  "why": "Four months, one real sale (BnP, $110 quoted). That's not a pricing problem or a tooling problem \u2014 every engagement so far has been scoped out loud, from scratch, under pressure, which is also exactly how the 11/30 domain fire turned into an hours-long argument instead of a 10-minute fix. This doc is the fixed reference so scoping a client stops being a live negotiation with yourself and starts being a lookup. It fixes process friction, not pipeline volume \u2014 lead volume and outreach cadence are already running systems (lead-tracking-sop.md); this is what happens after a lead says yes."
 };
-const GUIDE_SYNCED = "2026-11-30T23:58-07:00";
+const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
 /* =================== END GUIDE DATA (UI code below) ====================== */
 </script>
 <style>
@@ -285,6 +302,12 @@ const GUIDE_SYNCED = "2026-11-30T23:58-07:00";
     "Escalation Triggers": () => GUIDE.escalation.map((e, i) => item({ id: "es" + i, title: e.trigger, meta: "", html: "<h2>" + esc(e.trigger) + "</h2><p>" + esc(e.action) + "</p>", text: e.trigger + " " + e.action })),
     "Handoff Template": () => [item({ id: "ho", title: "Handoff checklist (template)", meta: GUIDE.handoff_template.length + " items", html: "<h2>Handoff checklist (template)</h2>" + ul(GUIDE.handoff_template) + "<p class=\"note\">A live, checkable copy of this lives per-client under SCOPE A CLIENT → Handoff.</p>" })],
     "Client Folder": () => [item({ id: "cf", title: "New Client Folder structure", meta: "", html: "<h2>New Client Folder structure</h2><pre style=\"white-space:pre-wrap;color:var(--g2);background:#031006;border:1px solid var(--line);padding:10px;margin:0 0 12px\">" + esc(GUIDE.folder_structure) + "</pre>" })],
+    "Claude + Duet": () => [
+      item({ id: "aisplit", title: "Who does what", meta: "", html: "<h2>Who does what</h2>" + kv(GUIDE.ai.split) + "<p class=\"note\">Full setup lives in the Codex: OPS \u2192 Duet.</p>", text: "claude duet who does what " + GUIDE.ai.split.map(r => r.join(" ")).join(" ") }),
+      item({ id: "aiskill", title: "The coco-client-scoping skill", meta: "skill", html: "<h2>The coco-client-scoping skill</h2><p>" + esc(GUIDE.ai.skill) + "</p>", text: "skill coco-client-scoping " + GUIDE.ai.skill }),
+      item({ id: "airules", title: "Rules that apply to client work", meta: GUIDE.ai.rules.length + " rules", html: "<h2>Rules that apply to client work</h2>" + ul(GUIDE.ai.rules), text: "rules " + GUIDE.ai.rules.join(" ") }),
+      item({ id: "aistatus", title: "While Workspace is suspended", meta: "12/17", html: "<h2>While Workspace is suspended</h2><p>" + esc(GUIDE.ai.status) + "</p>", text: "workspace suspended google drive " + GUIDE.ai.status })
+    ],
     "Open Items": () => [item({ id: "oi", title: "Open items (need Coco's one-liner)", meta: GUIDE.open_items.length, html: "<h2>Open items — one line each closes these</h2>" + ul(GUIDE.open_items) })]
   };
 
