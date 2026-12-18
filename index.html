@@ -140,13 +140,12 @@ const GUIDE = {
  "open_items": [
   "Confirm or adjust the attorney-review size test ($500 / Tier 2+ / any retainer).",
   "Decide when client-ownership-promise.md actually gets signed off and sent (contract stage vs. delivery stage).",
-  "Confirm the Oct 31 menu lock should just be treated as \u201cstill in effect, no changes\u201d rather than formally re-logged.",
-  "Pick the one payment method for every link (business Venmo, Stripe, or PayPal)."
+  "Confirm the Oct 31 menu lock should just be treated as \u201cstill in effect, no changes\u201d rather than formally re-logged."
  ],
  "why": "Four months, one real sale (BnP, $110 quoted). That's not a pricing problem or a tooling problem \u2014 every engagement so far has been scoped out loud, from scratch, under pressure, which is also exactly how the 11/30 domain fire turned into an hours-long argument instead of a 10-minute fix. This doc is the fixed reference so scoping a client stops being a live negotiation with yourself and starts being a lookup. It fixes process friction, not pipeline volume \u2014 lead volume and outreach cadence are already running systems (lead-tracking-sop.md); this is what happens after a lead says yes."
 };
 const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
-const MANIFESTO_UPDATED = "2026-12-17";
+const MANIFESTO_UPDATED = "2026-12-18";
 /* v2 (2026-12-17): the Manifesto holds the mission and every workflow (SOPs). Progress lives in the Codex. */
 const MISSION = {
  "mission": "COCO Systems builds simple systems that small businesses, artists, organizations, and clubs own outright: link pages, sites, booking, reviews, and lightweight CRMs. Enterprise-quality operations at a custom price, with full ownership handed over.",
@@ -213,8 +212,9 @@ const SOPS = [
    "Pick a seed: an account that already interacts with us.",
    "Open the seed's Following list (artists follow artists). Stop at 1,500 profiles per seed.",
    "Open profiles one at a time. Skip anyone on the skip list below.",
+   "Before you keep one, check their site and every bio link for tools they already run. Posting about their operations doesn't mean they lack tools.",
    "Keep small creators and owner-operated shops with a clear gap: a dead or generic bio link, no real home page, or events coming up.",
-   "Codex → MAP → Add lead: handle, name, city, type, priority, and the one detail you'll open with.",
+   "Confirm the handle on their live profile, then Codex → MAP → Add lead: handle, name, city, type, priority, and the one detail you'll open with.",
    "Stop at 30 new leads per session."
   ],
   "done": "30 new leads on the board, or the seed is used up.",
@@ -228,6 +228,13 @@ const SOPS = [
      "Speed-dating accounts.",
      "Family and personal contacts (no pitch, no nudges).",
      "Already on the board (the Codex refuses duplicates)."
+    ]
+   },
+   {
+    "name": "Faster sources",
+    "items": [
+     "Instagram's data export (Accounts Center → Download your information, JSON) gives full DM threads and saved posts without scrolling.",
+     "Exports show display names only, so confirm each handle on the live profile before adding it."
     ]
    }
   ]
@@ -267,7 +274,7 @@ const SOPS = [
    "Find the real problem: what are they trying to do, and what do they already have (bio link, site, booking)?",
    "Offer the right rung of the ladder: $1 Link Check (entry for everyone), then a flyer (DJs or performers with an event), then a Quick Page or a link page on their own domain. Prices only from Codex → INV → Services.",
    "Bigger than a link page? Run SCOPE A CLIENT on this page, or ask Claude to scope it with coco-client-scoping. Send the scope sheet.",
-   "Send the price and your payment link in one message. Under $100: 100% up front. $100 or more: 50% deposit. Status → Quoted (counts a quote and sets a follow-up 2 days out).",
+   "Send the price and your payment link in one message. Under $50: 100% up front. $50 and up: $25 down, the rest on delivery. Status → Quoted (counts a quote and sets a follow-up 2 days out).",
    "No answer by the follow-up date: one nudge, then SOP 3, step 5.",
    "Money lands: SOP 7, then SOP 5."
   ],
@@ -279,6 +286,14 @@ const SOPS = [
      "Hold the menu. Never discount mid-conversation.",
      "If the price really looks wrong, log it in the decision log instead of changing it in the DM."
     ]
+   },
+   {
+    "name": "If they already use a platform",
+    "items": [
+     "Sell ownership and no required monthly fee, not features.",
+     "Point at a real example of someone's hub living on another company's subdomain: if that company changes its prices or goes down, so does their page.",
+     "Don't promise what we can't own, like a platform's brand-deal marketplace."
+    ]
    }
   ]
  },
@@ -287,6 +302,7 @@ const SOPS = [
   "name": "Build a Quick Page or link page",
   "when": "Only after the payment or deposit lands.",
   "steps": [
+   "Before you touch anything, screen-record their current page or link-in-bio. That's the before shot for later.",
    "Send the intake questions below in one message and save the answers in the client's folder.",
    "Build on the client's own GitHub Pages or Cloudflare Pages account. Claude builds; you review. Quick Page cap: 14 minutes, target 10. Note the real time.",
    "Run the build checklist below.",
@@ -317,7 +333,8 @@ const SOPS = [
      "Images compressed and given alt text",
      "Domain or subdomain connected, with HTTPS on",
      "Client preview sent; changes made in the included rounds",
-     "Final check: no test text, no broken links, and the page loads fast"
+     "Final check: no test text, no broken links, and the page loads fast",
+     "No new packages or CDN scripts unless pinned and checked. Look up any package an AI suggests on its official registry before using it."
     ]
    }
   ]
@@ -331,6 +348,7 @@ const SOPS = [
    "Send the handoff doc below.",
    "Tick through SCOPE A CLIENT → Handoff on this page.",
    "Ask for written permission to show the work in our marketing.",
+   "Ask when they want the before/after posted. Some clients want to wait for their own promo first.",
    "Mention the care plan once. Don't push it.",
    "Ask for a referral: 10% of any sale they send, as credit toward our work or Venmo cash.",
    "In the Codex lead card, click Job delivered."
@@ -354,7 +372,7 @@ const SOPS = [
   "name": "Get paid and log it",
   "when": "Every time money moves.",
   "steps": [
-   "Use one payment link for everything, with \"COCO Systems: [offer]\" in the note.",
+   "Send one payment link: the Venmo business profile @CRMCOCO (live since 12/3), marked as a purchase, with \"COCO Systems: [offer]\" in the note. Creators whose pages link to adult content pay by Zelle or a Stripe link, never Venmo or PayPal.",
    "When money lands, log it the same day: Codex → MAP → the lead → type the amount → Log payment. It marks them Paid and counts the payment and the dollars.",
    "Deposit only? Set the lead's follow-up date to the delivery date so the balance shows in Due.",
    "Late payment: ask Claude for a reminder draft (coco-dm-drafter or small-business:invoice-chase). You send it.",
@@ -375,6 +393,72 @@ const SOPS = [
    "Last Friday of the month: the backup routine (TOOLS → Routines)."
   ],
   "done": "Monday's top 3 are written down and the log is committed."
+ }
+];
+/* Lessons from past chats (12/18), from each chat's summary. Each one changed an SOP. */
+const LESSONS = [
+ {
+  "chat": "Komi.io competitor analysis",
+  "kind": "One-off",
+  "worked": "Checked the live pricing page and a real customer's page before concluding. The answer was to position against the platform, not rebuild it.",
+  "missed": "The finding never made it into outreach copy.",
+  "changed": "SOP 4: \"If they already use a platform.\""
+ },
+ {
+  "chat": "Blu3 before/after clip",
+  "kind": "One-off",
+  "worked": "Once the right recording turned up, the edit took minutes, styled from our own posts.",
+  "missed": "Time went into hunting for the before footage, then the client asked to hold the post for their own promo.",
+  "changed": "SOP 5, step 1 (record the before first) and SOP 6 (ask when to post)."
+ },
+ {
+  "chat": "IG DM post categorization",
+  "kind": "One-off",
+  "worked": "Stopped to settle scope before scrolling.",
+  "missed": "Scrolling Instagram can't read likes or long threads, so the work stalled.",
+  "changed": "SOP 2: \"Faster sources\" (use the data export)."
+ },
+ {
+  "chat": "Business leads and collaborators",
+  "kind": "One-off",
+  "worked": "The export triage found real follow-ups and separated family threads from leads.",
+  "missed": "Exports show display names only, so one identity was wrong until it was checked in the browser.",
+  "changed": "SOP 2: confirm every handle on the live profile."
+ },
+ {
+  "chat": "Instagram reel security check",
+  "kind": "One-off",
+  "worked": "Audited every public repo in one pass. Our pages use no packages, so the risk was low.",
+  "missed": "Only the caption was readable, not the video.",
+  "changed": "SOP 5 build checklist: no unchecked packages or scripts."
+ },
+ {
+  "chat": "Regroup Wizard",
+  "kind": "Role chat",
+  "worked": "Fixed the domains, built the Codex and Manifesto, and logged the standing decisions.",
+  "missed": "Long sessions re-arguing settled items and chasing loose ends instead of cash.",
+  "changed": "Replaced by the coco-regroup skill and SOP 8 (one Friday pass, top 3 moves)."
+ },
+ {
+  "chat": "Insta Lead Incantor",
+  "kind": "Role chat",
+  "worked": "One-profile-at-a-time research, scoring, drafts, and the skip list.",
+  "missed": "Repeated drafts and unverified claims burned time; Notion hit query limits.",
+  "changed": "SOPs 2 and 3; the Codex is the lead board; the coco-leads-session skill."
+ },
+ {
+  "chat": "Instagram Content Sorcerer",
+  "kind": "Role chat",
+  "worked": "Looking at sampled frames before cutting, and a fast draft, approve, post loop.",
+  "missed": "Lingering in prep instead of producing drafts.",
+  "changed": "The coco-content-sorcerer skill: finished post first, shot plan second."
+ },
+ {
+  "chat": "Brand and Marketing Mage",
+  "kind": "Role chat",
+  "worked": "The brand guide, the voice, \"peers\" not \"competitors,\" and homage-only visuals.",
+  "missed": "The first voice direction was too soft, and outside-LLM captions overclaimed.",
+  "changed": "Rules live in content-creation-brand-guide.md, used by the content skill."
  }
 ];
 const TOOLS = {
@@ -732,6 +816,9 @@ const TOOLS = {
       text: [p.name, p.when, p.steps.join(" "), p.done].join(" ") })]
       .concat((p.refs || []).map((r, j) => item({ id: "sop" + i + "r" + j, title: r.name, meta: r.items.length + " items", html: "<h2>" + esc(r.name) + "</h2>" + ul(r.items), text: r.name + " " + r.items.join(" ") })));
   });
+  SV["Lessons"] = () => LESSONS.map((l, i) => item({ id: "les" + i, group: l.kind === "One-off" ? "One-off chats" : "Role chats", title: l.chat, meta: l.kind,
+    html: "<h2>" + esc(l.chat) + "</h2><p class=\"note\">" + esc(l.kind) + " \u00b7 lessons from the chat's summary, 12/18</p>" + kv([["What worked", l.worked], ["What didn't", l.missed], ["What changed", l.changed]]),
+    text: [l.chat, l.kind, l.worked, l.missed, l.changed].join(" ") }));
   const DU = TOOLS.duet;
   const TV = {
     "Duet": () => [
@@ -830,7 +917,7 @@ const TOOLS = {
         "Tier: " + (c.tier ? GUIDE.tiers[+c.tier].tier : "(not picked)") + "\n\n" +
         "WHAT'S INCLUDED\n" + (sc.included || "(fill in)") + "\n\n" +
         "WHAT'S NOT INCLUDED\n" + (sc.notIncluded || "(fill in)") + "\n\n" +
-        "PRICE & TERMS\n" + "Total: " + (sc.total || "$___") + "   Deposit: 50% if ≥$100, else 100% up front\n" +
+        "PRICE & TERMS\n" + "Total: " + (sc.total || "$___") + "   Deposit: $25 if the total is $50 or more (rest on delivery), else 100% up front\n" +
         "Change-order rate if scope grows: standard rate +15%, quoted in writing before work starts\n" +
         "Domain registered in: client's name, always\n" +
         (sc.rush ? "Rush fee applied: yes (+$15/24hr)\n" : "") +
