@@ -17,7 +17,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COCO.SYS // Manifesto v1</title>
+<title>COCO.SYS // Manifesto v2</title>
 <script>
 /* ===================== GUIDE DATA (replaced on resync) ===================== */
 const GUIDE = {
@@ -132,36 +132,440 @@ const GUIDE = {
   "Full code delivered, full rights transferred",
   "client-ownership-promise.md sent and acknowledged \u2014 note: this doc is still DRAFT, not yet sent to a real client; finalize wording before first real use",
   "Care-tier mentioned once, plainly, not pushed",
-  "Final payment collected and logged the same day (the revenue tracker Sheet is locked with Workspace as of 12/17; see Open Items for where to log it meanwhile)",
+  "Final payment collected and logged the same day in the Codex (MAP \u2192 the lead \u2192 Log payment)",
   "Permission asked (and logged) for using this client's work in COCO's own marketing, per the 11/29 decision \u2014 ask at delivery, not after",
   "Scope Sheet filed in the client's folder as the permanent record of what was actually sold"
  ],
- "folder_structure": "/Clients/<client-name>/\n  01-intake-notes.md        (intake answers, verbatim where possible)\n  02-scope-sheet.md         (filled in)\n  03-quote-invoice.pdf      (from Stripe/PayPal/Venmo per current payment rail)\n  04-delivery-assets/       (code, exports, credentials handed over)\n  05-ownership-promise.md   (signed/acknowledged copy)\n  06-care-plan.md           (if opted in \u2014 tier, start date, renewal terms)\n\nLives in Google Drive under \"01 - Clients & Revenue\". While Workspace is suspended (12/17), keep it in the private GitHub repo or on the laptop instead (Codex \u2192 OPS \u2192 Files and templates).",
+ "folder_structure": "/Clients/<client-name>/\n  01-intake-notes.md        (intake answers, verbatim where possible)\n  02-scope-sheet.md         (filled in)\n  03-quote-invoice.pdf      (from Stripe/PayPal/Venmo per current payment rail)\n  04-delivery-assets/       (code, exports, credentials handed over)\n  05-ownership-promise.md   (signed/acknowledged copy)\n  06-care-plan.md           (if opted in \u2014 tier, start date, renewal terms)\n\nLives in Google Drive under \"01 - Clients & Revenue\". While Workspace is suspended (12/17), keep it in the private GitHub repo or on the laptop instead (Manifesto \u2192 TOOLS \u2192 Off Google).",
  "open_items": [
   "Confirm or adjust the attorney-review size test ($500 / Tier 2+ / any retainer).",
   "Decide when client-ownership-promise.md actually gets signed off and sent (contract stage vs. delivery stage).",
   "Confirm the Oct 31 menu lock should just be treated as \u201cstill in effect, no changes\u201d rather than formally re-logged.",
-  "Decide where payments get logged while the revenue tracker Sheet is locked with Workspace (12/17)."
+  "Pick the one payment method for every link (business Venmo, Stripe, or PayPal)."
  ],
- "ai": {
-  "split": [
-   ["Claude (chats and projects)", "Runs this same flow with the coco-client-scoping account skill: intake, tier, scope sheet, escalation, and handoff. Prices come from Offerings_and_Pricing.md, never from memory."],
-   ["Duet, Clients channel", "Tracks each client\u2019s next step, what they\u2019re owed, and what\u2019s owed to COCO Systems. Drafts only; never contacts a client."],
-   ["Coco", "Sends the scope sheet, collects the deposit, signs, and delivers. Nothing goes to a client without Coco\u2019s yes."]
-  ],
-  "skill": "coco-client-scoping is an account skill (added 12/17). In any Claude chat or in Duet, ask it to scope a client and it walks the same five steps as SCOPE A CLIENT, then hands back a filled scope sheet and a list of flags. Use it to draft from a call or a voice note; use this page as the checkable record.",
-  "rules": [
-   "Nothing goes to a client without Coco\u2019s yes.",
-   "Client-facing, legal, and payment text says \"COCO Systems\" or \"COCO Systems LLC.\"",
-   "A concept or demo is never called a client.",
-   "Any money number comes with the record it came from.",
-   "Prices, fees, and terms come only from Offerings_and_Pricing.md and the decision log."
-  ],
-  "status": "Google Drive, Gmail, and Calendar sit behind the suspended Workspace (12/17). Until it\u2019s back, client folders live in the private GitHub repo or on the laptop, and Duet can\u2019t see client email or calls. Its Clients channel works from Notion and what Coco tells it."
- },
  "why": "Four months, one real sale (BnP, $110 quoted). That's not a pricing problem or a tooling problem \u2014 every engagement so far has been scoped out loud, from scratch, under pressure, which is also exactly how the 11/30 domain fire turned into an hours-long argument instead of a 10-minute fix. This doc is the fixed reference so scoping a client stops being a live negotiation with yourself and starts being a lookup. It fixes process friction, not pipeline volume \u2014 lead volume and outreach cadence are already running systems (lead-tracking-sop.md); this is what happens after a lead says yes."
 };
 const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
+const MANIFESTO_UPDATED = "2026-12-17";
+/* v2 (2026-12-17): the Manifesto holds the mission and every workflow (SOPs). Progress lives in the Codex. */
+const MISSION = {
+ "mission": "COCO Systems builds simple systems that small businesses, artists, organizations, and clubs own outright: link pages, sites, booking, reviews, and lightweight CRMs. Enterprise-quality operations at a custom price, with full ownership handed over.",
+ "goal": "Now: the first $1,000 collected. Every SOP here serves that number. Daily target: 10 asks, under 20 DMs.",
+ "homes": [
+  [
+   "Manifesto (this page)",
+   "How we work: the mission and every SOP, as numbered steps."
+  ],
+  [
+   "Codex",
+   "Where we are: leads, the Due list, quests, XP, and money. https://crmconsultco.github.io/coco-codex/"
+  ],
+  [
+   "Decision log (Claude Project)",
+   "What we decided, prices, and rules. The newest entry wins."
+  ],
+  [
+   "Claude",
+   "Builds, DM drafts (coco-dm-drafter), scoping (coco-client-scoping), and the Friday regroup (coco-regroup)."
+  ],
+  [
+   "Duet, Notion, and Google",
+   "Helpers for quality of life. Never the only copy of anything."
+  ]
+ ],
+ "rules": [
+  "I send every DM and email, move money, sign, and publish. Claude and Duet draft only.",
+  "Public, legal, and payment text says \"COCO Systems\" or \"COCO Systems LLC,\" never \"CRM Consult Co.\"",
+  "DMs are first person (\"I\"); public brand posts are \"we.\"",
+  "A concept, demo, or prototype is never called a client.",
+  "Prices come only from the menu (Codex → INV → Services, mirrored from Offerings_and_Pricing.md). No discounts mid-conversation.",
+  "Every money number has a record behind it.",
+  "Bass Surge, and anyone who represents or claims it, is off limits.",
+  "No passwords, card numbers, API keys, or tax IDs in any chat.",
+  "Clients own everything we build: domain, data, accounts, and code.",
+  "Oxford comma, always."
+ ]
+};
+const SOPS = [
+ {
+  "tab": "1 Daily loop",
+  "name": "Daily money loop",
+  "when": "Every workday, about 90 minutes.",
+  "steps": [
+   "Open the Codex → QUEST → Today. The target is 10 asks and 5 warm-ups, under 20 DMs.",
+   "Open the Codex → MAP → Due and work it top to bottom: replies, follow-ups, ready to DM, ready to warm up, then ready to follow.",
+   "Ready to follow or warm up: do it in Instagram, then set the status in the lead card (Followed, then Warmed). Each one counts.",
+   "Everyone you DM: open their Instagram profile and pick one real detail from it.",
+   "Get a draft: in Claude or Duet's #pipeline, say \"Draft a DM for @handle: [the detail]\" (the coco-dm-drafter skill). Edit it until it sounds like you.",
+   "Send it yourself in Instagram.",
+   "Back in the Codex lead card, click +1 DM sent. It counts the ask and sets the next follow-up 3 days out.",
+   "Someone replied? Set their status to Replied, then go to SOP 4.",
+   "Stop at 10 asks for the day, and never go over 20 DMs.",
+   "Before you stop, check QUEST → Today."
+  ],
+  "done": "The daily quest shows cleared."
+ },
+ {
+  "tab": "2 Find leads",
+  "name": "Find and add leads",
+  "when": "When fewer than 30 leads sit in Followed, Warmed, or To DM, or once a week.",
+  "steps": [
+   "Pick a seed: an account that already interacts with us.",
+   "Open the seed's Following list (artists follow artists). Stop at 1,500 profiles per seed.",
+   "Open profiles one at a time. Skip anyone on the skip list below.",
+   "Keep small creators and owner-operated shops with a clear gap: a dead or generic bio link, no real home page, or events coming up.",
+   "Codex → MAP → Add lead: handle, name, city, type, priority, and the one detail you'll open with.",
+   "Stop at 30 new leads per session."
+  ],
+  "done": "30 new leads on the board, or the seed is used up.",
+  "refs": [
+   {
+    "name": "Skip list",
+    "items": [
+     "Bass Surge, or anyone who represents or claims it (a bio tag or co-hosting counts; sharing a bill doesn't). Blacklist them.",
+     "An explicit anti-AI stance in their bio or posts.",
+     "No English anywhere (multilingual with English is fine).",
+     "Speed-dating accounts.",
+     "Family and personal contacts (no pitch, no nudges).",
+     "Already on the board (the Codex refuses duplicates)."
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "3 Outreach",
+  "name": "Follow, warm up, DM, and follow up",
+  "when": "Every lead, in this order.",
+  "steps": [
+   "Day 1: follow them. Codex status → Followed (counts a follow).",
+   "Day 1 or 2: like 2 of their posts and leave 1 genuine comment, with no pitch and no link. Status → Warmed (counts a warm-up).",
+   "The next day, send the first DM (SOP 1, steps 4 to 7). Shape: greeting, one real detail, what I do, then a question about their workflow. No price and no link.",
+   "No reply by the follow-up date: send one short nudge, then click +1 DM sent.",
+   "They have a quote and went quiet: the next touch is a newly built promo page, not another text.",
+   "Three DMs with no reply: they show under MAP → Due → Unfollow due. Unfollow and restrict them in Instagram, then set the status to Unfollow (temp block/restrict). Skip anyone marked Keep (exception)."
+  ],
+  "done": "Every lead is either in a conversation or closed out.",
+  "refs": [
+   {
+    "name": "Voice",
+    "items": [
+     "\"Hello [Name]\" most of the time, \"Hi\" when replying, \"Hey [Name]!\" for businesses, and \"Yo\" rarely.",
+     "Short messages, one thought each, 6 to 20 words.",
+     "No \"we,\" no urgency, no hashtags, and no swearing. Emoji rarely.",
+     "Don't say \"free.\" The first flyer can be \"on the house.\"",
+     "Tattoo leads: \"a place your clients can see it all, like an ol school binder of flash.\""
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "4 Close",
+  "name": "Reply to quote to payment link",
+  "when": "As soon as a lead replies. Answer within 1 hour when you can.",
+  "steps": [
+   "Codex status → Replied (counts a reply).",
+   "Find the real problem: what are they trying to do, and what do they already have (bio link, site, booking)?",
+   "Offer the right rung of the ladder: $1 Link Check (entry for everyone), then a flyer (DJs or performers with an event), then a Quick Page or a link page on their own domain. Prices only from Codex → INV → Services.",
+   "Bigger than a link page? Run SCOPE A CLIENT on this page, or ask Claude to scope it with coco-client-scoping. Send the scope sheet.",
+   "Send the price and your payment link in one message. Under $100: 100% up front. $100 or more: 50% deposit. Status → Quoted (counts a quote and sets a follow-up 2 days out).",
+   "No answer by the follow-up date: one nudge, then SOP 3, step 5.",
+   "Money lands: SOP 7, then SOP 5."
+  ],
+  "done": "Paid, or a clear no.",
+  "refs": [
+   {
+    "name": "If they push on price",
+    "items": [
+     "Hold the menu. Never discount mid-conversation.",
+     "If the price really looks wrong, log it in the decision log instead of changing it in the DM."
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "5 Build",
+  "name": "Build a Quick Page or link page",
+  "when": "Only after the payment or deposit lands.",
+  "steps": [
+   "Send the intake questions below in one message and save the answers in the client's folder.",
+   "Build on the client's own GitHub Pages or Cloudflare Pages account. Claude builds; you review. Quick Page cap: 14 minutes, target 10. Note the real time.",
+   "Run the build checklist below.",
+   "Send the preview. Quick Page gets 1 round of changes; link pages and builds get 2.",
+   "Done: SOP 6."
+  ],
+  "done": "The client approves the preview.",
+  "refs": [
+   {
+    "name": "Intake questions",
+    "items": [
+     "Business name and what you sell, in one sentence",
+     "Who the page is for and what you want them to do (book, buy, DM, or show up)",
+     "Links to keep: shop, booking, socials, and events",
+     "Logo, colors, and 3 to 6 photos you own the rights to",
+     "Domain: do you have one, and who has the login",
+     "Deadline or event date the page has to be live for",
+     "Who approves the page and how they want to give feedback",
+     "Anything private that must stay off the page"
+    ]
+   },
+   {
+    "name": "Build checklist",
+    "items": [
+     "Intake answers saved in the client's folder",
+     "Page built on the client's own Cloudflare Pages or GitHub Pages account",
+     "Links tested on a phone and a laptop",
+     "Images compressed and given alt text",
+     "Domain or subdomain connected, with HTTPS on",
+     "Client preview sent; changes made in the included rounds",
+     "Final check: no test text, no broken links, and the page loads fast"
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "6 Hand off",
+  "name": "Deliver and hand off",
+  "when": "Right after the client approves.",
+  "steps": [
+   "Collect the balance before handing over the keys (SOP 7).",
+   "Send the handoff doc below.",
+   "Tick through SCOPE A CLIENT → Handoff on this page.",
+   "Ask for written permission to show the work in our marketing.",
+   "Mention the care plan once. Don't push it.",
+   "Ask for a referral: 10% of any sale they send, as credit toward our work or Venmo cash.",
+   "In the Codex lead card, click Job delivered."
+  ],
+  "done": "The client confirms they can get into everything, and it's logged.",
+  "refs": [
+   {
+    "name": "Handoff doc",
+    "items": [
+     "Where the page lives and which account owns it",
+     "How to change a link or swap a photo, in plain steps",
+     "Logins stay with the client; nothing kept by COCO Systems",
+     "What maintenance covers, if they choose it",
+     "Who to contact and how fast to expect a reply"
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "7 Get paid",
+  "name": "Get paid and log it",
+  "when": "Every time money moves.",
+  "steps": [
+   "Use one payment link for everything, with \"COCO Systems: [offer]\" in the note.",
+   "When money lands, log it the same day: Codex → MAP → the lead → type the amount → Log payment. It marks them Paid and counts the payment and the dollars.",
+   "Deposit only? Set the lead's follow-up date to the delivery date so the balance shows in Due.",
+   "Late payment: ask Claude for a reminder draft (coco-dm-drafter or small-business:invoice-chase). You send it.",
+   "Friday: export the log (SOP 8) so the money shows on every device."
+  ],
+  "done": "The Codex header shows the new total."
+ },
+ {
+  "tab": "8 Weekly reset",
+  "name": "Friday reset",
+  "when": "Fridays, about 20 minutes.",
+  "steps": [
+   "Codex → QUEST → This week: read the numbers.",
+   "In Claude, say \"Regroup\" (the coco-regroup skill). Take the top 3 moves for Monday.",
+   "Clear one open decision from Codex → DATA → Side Quests (it's a weekly quest).",
+   "Codex → QUEST → Log → Export xp-log.json.",
+   "github.com/CRMConsultCO/coco-codex → Add file → Upload files → drop in xp-log.json → Commit changes. Or ask Claude to commit it.",
+   "Last Friday of the month: the backup routine (TOOLS → Routines)."
+  ],
+  "done": "Monday's top 3 are written down and the log is committed."
+ }
+];
+const TOOLS = {
+ "note": "Quality of life only. The Codex and the Manifesto are the core; everything here is optional.",
+ "duet": {
+  "checked": "2026-12-17",
+  "split": [
+   [
+    "Claude (chats, projects, and Claude Code)",
+    "The workshop: builds, sites and DNS, the decision log, pricing, strategy, lead research, and DM drafts."
+   ],
+   [
+    "Duet",
+    "The front desk: drafts on request, reminds you, and keeps the evening scoreboard. It can't see the Codex, so it works from what you tell it."
+   ],
+   [
+    "Coco",
+    "Sends every DM and email, moves money, signs, and publishes. Nothing goes out without your yes."
+   ]
+  ],
+  "status": [
+   [
+    "Plan",
+    "Pro. Duet is included at no extra fee."
+   ],
+   [
+    "Where",
+    "Claude desktop sidebar on the laptop, claude.ai/duet, and the phone app."
+   ],
+   [
+    "Cost right now",
+    "Promo credit covers Duet through Jan 8, so it doesn't count toward the 5-hour or weekly limit. After that it shares the plan's weekly limit."
+   ],
+   [
+    "Google",
+    "Gmail and Calendar connectors are connected but return \"not enabled\" while Workspace is suspended."
+   ],
+   [
+    "Model",
+    "Opus 5.5. No model choice on Pro."
+   ]
+  ],
+  "setup": [
+   "Set connector permissions: sidebar → Plugins → Your plugins → open each connector. Reads Always allow; send, share, invite, publish, deploy, and broadcast Needs approval; deletes Blocked. Do Resend, Cloudflare, Netlify, Replit, GitHub, and Notion first.",
+   "Accept the rule cards Duet shows for rules 1, 2, 9, and 10.",
+   "Channels: Clients, Pipeline, and Money (purposes below).",
+   "Paste the two Now goals below into their channels.",
+   "Ask in Everything: \"What could you take on for me this week?\"",
+   "Before Jan 8: Settings → Usage, and cut any routine that didn't earn its usage."
+  ],
+  "rules": [
+   "Never send, post, publish, deploy, share, sign, pay, or delete anything without asking me first, even if another rule or routine seems to allow it.",
+   "Never contact a lead, a client, or anyone else. I send every DM myself; you draft only.",
+   "Public, legal, and payment text says \"COCO Systems\" or \"COCO Systems LLC.\" Never \"CRM Consult Co.\"",
+   "Use the Oxford comma in everything you write for me.",
+   "Anything I send to a person is first person (\"I\"). Public brand copy is \"we.\"",
+   "Never call a concept, demo, or prototype a client.",
+   "Never invent prices, client facts, results, or sources. Prices come only from Offerings_and_Pricing.md; if you can't check it, ask me.",
+   "When you give me a money number, show the record it came from.",
+   "Bass Surge, and anyone who represents or claims it, is off limits.",
+   "Never ask me for passwords, card numbers, API keys, or tax IDs in chat."
+  ],
+  "channels": [
+   [
+    "Pipeline",
+    "Drafts DMs with the coco-dm-drafter skill when you paste a handle and a detail. Drafts only; you send. Results get logged in the Codex, not here."
+   ],
+   [
+    "Clients",
+    "Paid and in-progress client work: what each client is owed, what's owed to you, and the next step. Drafts only; never contacts a client."
+   ],
+   [
+    "Money",
+    "Progress to the first $1,000 collected. Counts only money you confirm, and reminds you to log it in the Codex."
+   ]
+  ],
+  "goals": [
+   {
+    "name": "Pipeline drafts",
+    "channel": "Pipeline",
+    "phase": "Now (updated 12/17 evening)",
+    "text": "Your standing goal: help me clear my Codex Due list. Each morning, remind me to open Codex → MAP → Due. When I paste a lead's handle and one detail, draft the DM with the coco-dm-drafter skill. Don't track leads yourself; the Codex is the tracker."
+   },
+   {
+    "name": "Evening scoreboard",
+    "channel": "Money",
+    "phase": "Now (updated 12/17 evening)",
+    "text": "Your standing goal: keep me moving toward my first $1,000 collected. Every evening, ask what I collected today and remind me to log it in the Codex (MAP → the lead → Log payment). Count only money I confirm I received."
+   },
+   {
+    "name": "Replies within two days",
+    "channel": "Clients",
+    "phase": "When Workspace is back",
+    "text": "Your standing goal: no client or warm lead waits more than two days for a reply from me. Draft each reply for my approval."
+   },
+   {
+    "name": "Call prep",
+    "channel": "Clients",
+    "phase": "When Workspace is back",
+    "text": "Your standing goal: never let me walk into a client call unprepared. Before each call, give me a one-page brief from email and calendar."
+   }
+  ]
+ },
+ "skills": [
+  [
+   "coco-dm-drafter",
+   "Drafts DMs, replies, and follow-ups in your voice. Drafts only; you send. Use it in SOP 1 and SOP 3."
+  ],
+  [
+   "coco-client-scoping",
+   "Intake, tier, scope sheet, escalation, and handoff: the same flow as SCOPE A CLIENT. Use it in SOP 4."
+  ],
+  [
+   "coco-regroup",
+   "Reconciles the decision log, project files, and the Codex, then gives the top moves. Use it in SOP 8."
+  ]
+ ],
+ "routines": [
+  {
+   "name": "Friday wrap",
+   "when": "Fridays, late afternoon",
+   "how": "Optional Duet routine in Everything. It asks for this week's QUEST numbers and gives the top 3 moves for Monday. It never sends anything to leads.",
+   "fallback": "SOP 8 by hand."
+  },
+  {
+   "name": "Month-end backup",
+   "when": "Last Friday of each month",
+   "how": "Export xp-log.json from the Codex, plus client folders and templates, into one dated folder in a private GitHub repo and a copy on the laptop. Claude can commit it when you ask.",
+   "fallback": "Copy the same files to an external drive."
+  }
+ ],
+ "plugin_jobs": [
+  [
+   "Deposit reminders",
+   "small-business:invoice-chase",
+   "Drafts polite reminders for past-due deposits and invoices from a short list of who owes what. Drafts only; you send."
+  ],
+  [
+   "Cash forecast",
+   "small-business:cash-flow-snapshot",
+   "A short forecast of money in and out for the next few weeks, from a list you give it."
+  ]
+ ],
+ "off_google": [
+  [
+   "Save what's in Workspace",
+   "Now",
+   "Export everything (Google Takeout, or the Admin console data export) into a dated folder on the laptop. Google's help page says subscriptions suspended for more than 60 days might be cancelled, with the data."
+  ],
+  [
+   "Domain and DNS",
+   "Now",
+   "crmconsultco.com DNS on Cloudflare (registrar stays at Squarespace). Copy every record before any change."
+  ],
+  [
+   "Email in",
+   "Now",
+   "Cloudflare Email Routing (free) forwards the domain address to an inbox you already use, so client mail keeps arriving."
+  ],
+  [
+   "Email out",
+   "When money comes in",
+   "Proton Mail Plus or Zoho Mail's free plan, sending as the domain. Check current prices before buying."
+  ],
+  [
+   "Files and templates",
+   "Now",
+   "Markdown in a private GitHub repo plus a copy on the laptop; big files in Cloudflare R2's free tier."
+  ],
+  [
+   "Leads",
+   "Done 12/17",
+   "The Codex is the tracker (MAP and Due). Notion stays an optional backup."
+  ],
+  [
+   "Forms and intake",
+   "Now",
+   "Send the intake questions (SOP 5) as one message; a free form tool later if needed."
+  ],
+  [
+   "Sites",
+   "Done",
+   "GitHub Pages or Cloudflare Pages, in accounts the owner controls."
+  ],
+  [
+   "Payments",
+   "Done",
+   "Venmo, PayPal, Stripe, and Zelle don't depend on Google."
+  ]
+ ]
+};
 /* =================== END GUIDE DATA (UI code below) ====================== */
 </script>
 <style>
@@ -270,11 +674,15 @@ const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
     .xp .bar { order: 3; flex: 1 1 100%; }
     .xp .lbl { white-space: normal; }
   }
+  .detail ol { margin: 6px 0 12px 22px; padding: 0; }
+  .detail ol li { margin: 5px 0; }
+  .detail h3 { margin: 14px 0 4px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g2); }
+  pre.paste { white-space: pre-wrap; color: var(--g2); background: #031006; border: 1px solid var(--line); padding: 10px; margin: 0 0 12px; font: inherit; }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">COCO.SYS // MANIFESTO<small>v1 · interactive</small></div>
+  <div class="brand">COCO.SYS // MANIFESTO<small>v2 · mission + SOPs</small></div>
   <div class="xp" id="xp"></div>
 </header>
 <nav class="tabs" id="tabs"></nav>
@@ -302,13 +710,42 @@ const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
     "Escalation Triggers": () => GUIDE.escalation.map((e, i) => item({ id: "es" + i, title: e.trigger, meta: "", html: "<h2>" + esc(e.trigger) + "</h2><p>" + esc(e.action) + "</p>", text: e.trigger + " " + e.action })),
     "Handoff Template": () => [item({ id: "ho", title: "Handoff checklist (template)", meta: GUIDE.handoff_template.length + " items", html: "<h2>Handoff checklist (template)</h2>" + ul(GUIDE.handoff_template) + "<p class=\"note\">A live, checkable copy of this lives per-client under SCOPE A CLIENT → Handoff.</p>" })],
     "Client Folder": () => [item({ id: "cf", title: "New Client Folder structure", meta: "", html: "<h2>New Client Folder structure</h2><pre style=\"white-space:pre-wrap;color:var(--g2);background:#031006;border:1px solid var(--line);padding:10px;margin:0 0 12px\">" + esc(GUIDE.folder_structure) + "</pre>" })],
-    "Claude + Duet": () => [
-      item({ id: "aisplit", title: "Who does what", meta: "", html: "<h2>Who does what</h2>" + kv(GUIDE.ai.split) + "<p class=\"note\">Full setup lives in the Codex: OPS \u2192 Duet.</p>", text: "claude duet who does what " + GUIDE.ai.split.map(r => r.join(" ")).join(" ") }),
-      item({ id: "aiskill", title: "The coco-client-scoping skill", meta: "skill", html: "<h2>The coco-client-scoping skill</h2><p>" + esc(GUIDE.ai.skill) + "</p>", text: "skill coco-client-scoping " + GUIDE.ai.skill }),
-      item({ id: "airules", title: "Rules that apply to client work", meta: GUIDE.ai.rules.length + " rules", html: "<h2>Rules that apply to client work</h2>" + ul(GUIDE.ai.rules), text: "rules " + GUIDE.ai.rules.join(" ") }),
-      item({ id: "aistatus", title: "While Workspace is suspended", meta: "12/17", html: "<h2>While Workspace is suspended</h2><p>" + esc(GUIDE.ai.status) + "</p>", text: "workspace suspended google drive " + GUIDE.ai.status })
-    ],
     "Open Items": () => [item({ id: "oi", title: "Open items (need Coco's one-liner)", meta: GUIDE.open_items.length, html: "<h2>Open items — one line each closes these</h2>" + ul(GUIDE.open_items) })]
+  };
+
+  /* ---------- v2: MISSION, SOPs, and TOOLS tabs ---------- */
+  const ol = arr => "<ol>" + arr.map(b => "<li>" + esc(b) + "</li>").join("") + "</ol>";
+  const pre = t => "<pre class=\"paste\">" + esc(t) + "</pre>";
+  const sopNo = p => p.tab.split(" ")[0];
+  const M = {
+    "Mission": () => [item({ id: "mi", title: "Mission", meta: "", html: "<h2>Mission</h2><p>" + esc(MISSION.mission) + "</p><h3>Right now</h3><p>" + esc(MISSION.goal) + "</p>", text: MISSION.mission + " " + MISSION.goal })],
+    "The money path": () => [item({ id: "path", title: "The money path", meta: "A to B to C", html: "<h2>The money path</h2><p>Every dollar moves through the same SOPs, in this order:</p>" +
+      ol(["2 Find leads", "3 Outreach", "4 Close", "7 Get paid", "5 Build", "6 Hand off"].map(t => { const p = SOPS.find(x => x.tab === t); return "SOP " + t + ": " + p.name + ". " + p.when; })) +
+      "<p>Around it: <b>SOP 1</b> every workday and <b>SOP 8</b> every Friday. Track every step in the Codex.</p>", text: "money path " + SOPS.map(p => p.name).join(" ") })],
+    "Where things live": () => [item({ id: "homes", title: "Where things live", meta: "", html: "<h2>Where things live</h2>" + kv(MISSION.homes), text: MISSION.homes.map(r => r.join(" ")).join(" ") })],
+    "Hard rules": () => [item({ id: "rules", title: "Hard rules", meta: MISSION.rules.length + " rules", html: "<h2>Hard rules</h2>" + ol(MISSION.rules), text: MISSION.rules.join(" ") })]
+  };
+  const SV = {};
+  SOPS.forEach((p, i) => {
+    SV[p.tab] = () => [item({ id: "sop" + i, title: "Steps: " + p.name, meta: p.steps.length + " steps",
+      html: "<h2>SOP " + esc(sopNo(p)) + " \u00b7 " + esc(p.name) + "</h2><p class=\"note\">When: " + esc(p.when) + "</p>" + ol(p.steps) + "<p><b>Done when:</b> " + esc(p.done) + "</p>",
+      text: [p.name, p.when, p.steps.join(" "), p.done].join(" ") })]
+      .concat((p.refs || []).map((r, j) => item({ id: "sop" + i + "r" + j, title: r.name, meta: r.items.length + " items", html: "<h2>" + esc(r.name) + "</h2>" + ul(r.items), text: r.name + " " + r.items.join(" ") })));
+  });
+  const DU = TOOLS.duet;
+  const TV = {
+    "Duet": () => [
+      item({ id: "dsplit", title: "Who does what", meta: "", html: "<h2>Who does what</h2>" + kv(DU.split) + "<p class=\"note\">" + esc(TOOLS.note) + "</p>", text: "who does what " + DU.split.map(r => r.join(" ")).join(" ") }),
+      item({ id: "dstatus", title: "Account status", meta: DU.checked, html: "<h2>Account status \u00b7 checked " + esc(DU.checked) + "</h2>" + kv(DU.status), text: "account status " + DU.status.map(r => r.join(" ")).join(" ") }),
+      item({ id: "dsetup", title: "Setup", meta: DU.setup.length + " steps", html: "<h2>Setup</h2>" + ol(DU.setup), text: "setup " + DU.setup.join(" ") }),
+      item({ id: "drules", title: "Standing rules", meta: DU.rules.length + " rules", html: "<h2>Standing rules</h2><p>Paste into Claude Duet \u2192 Settings \u2192 Rules, one per line. Each one is written as a limit.</p>" + pre(DU.rules.map((r, i) => (i + 1) + ". " + r).join("\n")), text: "standing rules " + DU.rules.join(" ") }),
+      item({ id: "dchan", title: "Channels", meta: DU.channels.length + " channels", html: "<h2>Channels</h2>" + kv(DU.channels), text: "channels " + DU.channels.map(r => r.join(" ")).join(" ") })
+    ].concat(DU.goals.map((g, i) => item({ id: "dgoal" + i, title: "Goal: " + g.name, meta: g.phase.split(" (")[0],
+      html: "<h2>Goal: " + esc(g.name) + "</h2><p class=\"note\">" + esc(g.phase) + " \u00b7 paste into #" + esc(g.channel.toLowerCase()) + "</p>" + pre(g.text), text: [g.name, g.channel, g.phase, g.text].join(" ") }))),
+    "Skills": () => TOOLS.skills.map((x, i) => item({ id: "sk" + i, title: x[0], meta: "skill", html: "<h2>" + esc(x[0]) + "</h2><p>" + esc(x[1]) + "</p><p class=\"note\">Claude \u2192 Plugins \u2192 Skills. Works in any Claude chat and in Duet.</p>", text: x.join(" ") })),
+    "Routines": () => TOOLS.routines.map((r, i) => item({ id: "rt" + i, title: r.name, meta: r.when, html: "<h2>" + esc(r.name) + "</h2>" + kv([["When", r.when], ["How", r.how], ["Manual fallback", r.fallback]]), text: [r.name, r.when, r.how].join(" ") })),
+    "Off Google": () => TOOLS.off_google.map((o, i) => item({ id: "og" + i, title: o[0], meta: o[1], html: "<h2>" + esc(o[0]) + "</h2><p class=\"note\">" + esc(o[1]) + "</p><p>" + esc(o[2]) + "</p>", text: o.join(" ") })),
+    "Plugin jobs": () => TOOLS.plugin_jobs.map((x, i) => item({ id: "pj" + i, title: x[0], meta: x[1], html: "<h2>" + esc(x[0]) + "</h2>" + kv([["Skill", x[1]], ["Does", x[2]]]), text: x.join(" ") }))
   };
 
   /* ---------- SCOPE A CLIENT: interactive per-client workspace, saved to localStorage ---------- */
@@ -352,13 +789,15 @@ const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
   }
 
   /* ---------- shared state + render ---------- */
-  const TABS = ["GUIDE", "SCOPE A CLIENT"];
+  const TABS = ["MISSION", "SOPs", "SCOPING", "TOOLS", "SCOPE A CLIENT"];
+  const PAGES = { "MISSION": M, "SOPs": SV, "SCOPING": G, "TOOLS": TV };
+  const isScope = t => TABS[t] === "SCOPE A CLIENT";
   const SCOPE_SECTIONS = ["Intake", "Tier", "Scope Sheet", "Escalation", "Handoff"];
-  const S = { tab: 0, sub: {}, sel: {}, q: "" };
+  const S = { tab: 1, sub: {}, sel: {}, q: "" };
   const el = id => document.getElementById(id);
   let current = [];
 
-  function subsOf(t) { return t === 0 ? Object.keys(G) : SCOPE_SECTIONS; }
+  function subsOf(t) { return isScope(t) ? SCOPE_SECTIONS : Object.keys(PAGES[TABS[t]]); }
   function subName() { const t = S.tab; return subsOf(t)[S.sub[t] || 0]; }
   function key() { return TABS[S.tab] + "/" + subName(); }
 
@@ -448,10 +887,10 @@ const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
       "<span class=\"hint\">Q/E tabs · A/D sub-tabs · / search</span>";
     const subs = subsOf(S.tab);
     el("subs").innerHTML = subs.map((s, i) => "<button data-sub=\"" + i + "\" class=\"" + (i === (S.sub[S.tab] || 0) ? "on" : "") + "\">" + s + "</button>").join("") +
-      "<label class=\"search\">" + (S.tab === 0 ? "SEARCH" : "FILTER CLIENTS") + " <input id=\"q\" type=\"search\" placeholder=\"" + (S.tab === 0 ? "filter this tab…" : "filter clients…") + "\" value=\"" + esc(S.q) + "\"></label>";
+      "<label class=\"search\">" + (!isScope(S.tab) ? "SEARCH" : "FILTER CLIENTS") + " <input id=\"q\" type=\"search\" placeholder=\"" + (!isScope(S.tab) ? "filter this tab…" : "filter clients…") + "\" value=\"" + esc(S.q) + "\"></label>";
 
-    if (S.tab === 0) {
-      const all = G[subName()]();
+    if (!isScope(S.tab)) {
+      const all = PAGES[TABS[S.tab]][subName()]();
       const q = S.q.trim().toLowerCase();
       current = q ? all.filter(it => it.text.toLowerCase().includes(q)) : all;
       if (!current.some(it => it.id === S.sel[key()])) S.sel[key()] = current.length ? current[0].id : null;
@@ -462,7 +901,7 @@ const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
       el("list").innerHTML = html || "<div class=\"empty\">No entries match \"" + esc(S.q) + "\".</div>";
       const sel = current.find(it => it.id === S.sel[key()]);
       el("detail").innerHTML = guideItemHtml(sel);
-      el("foot").innerHTML = "<span>GUIDE SYNCED: " + esc(GUIDE_SYNCED) + "</span><span>Source: client-scoping-manifesto.md (project doc is authoritative)</span>";
+      el("foot").innerHTML = "<span>MANIFESTO v2 \u00b7 updated " + esc(MANIFESTO_UPDATED) + "</span><span>Workflows live here. Progress lives in the Codex. The decision log wins on prices and rules.</span>";
     } else {
       renderScopeList();
       el("detail").innerHTML = renderScopeDetail();
@@ -538,14 +977,14 @@ const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
   });
 
   document.addEventListener("keydown", e => {
-    const typing = document.activeElement && (document.activeElement.id === "q" || ["TEXTAREA", "INPUT"].includes(document.activeElement.tagName));
+    const typing = document.activeElement && (document.activeElement.id === "q" || ["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName));
     if (typing) { if (e.key === "Escape" && document.activeElement.id === "q") { S.q = ""; render(); el("q").blur(); } return; }
     const k = e.key.toLowerCase();
     if (k === "q" || e.key === "ArrowLeft") return setTab(S.tab - 1);
     if (k === "e" || e.key === "ArrowRight") return setTab(S.tab + 1);
     if (k === "a") return setSub((S.sub[S.tab] || 0) - 1);
     if (k === "d") return setSub((S.sub[S.tab] || 0) + 1);
-    if (e.key === "1" || e.key === "2") return setTab(+e.key - 1);
+    if (e.key >= "1" && e.key <= String(TABS.length)) return setTab(+e.key - 1);
     if (e.key === "/") { e.preventDefault(); const n = el("q"); if (n) n.focus(); }
   });
 

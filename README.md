@@ -2,7 +2,7 @@
 
 Interactive client-scoping wizard for COCO Systems LLC — mirrors client-scoping-manifesto.md: Intake → Tier → Scope Sheet → Escalation → Handoff.
 
-GUIDE > Claude + Duet (added 12/17): who does what between Claude, Duet's Clients channel, and Coco; the coco-client-scoping account skill, which runs this same flow in any Claude chat or in Duet; and where client folders live while Google Workspace is suspended.
+v2 (2026-12-17): the Manifesto holds the mission and every workflow. Tabs: MISSION (mission, the money path, where things live, hard rules), SOPs (1 Daily loop through 8 Weekly reset, each as numbered steps with a "done when"), SCOPING (the original scoping guide), TOOLS (Duet, skills, routines, off-Google plan, plugin jobs; all optional), and SCOPE A CLIENT (the per-client wizard). Progress lives in the Codex.
 
 Live: https://crmconsultco.github.io/coco-manifesto/
 
