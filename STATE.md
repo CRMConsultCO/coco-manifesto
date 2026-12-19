@@ -19,6 +19,7 @@ COCO Systems builds simple systems that small businesses, artists, organizations
 - Public, legal, and payment text says "COCO Systems" or "COCO Systems LLC," never "CRM Consult Co."
 - DMs are first person ("I"); public brand posts are "we."
 - A concept, demo, or prototype is never called a client.
+- We build after the deposit. Samples built before one are prototypes and portfolio work, shown as concepts.
 - Prices come only from the menu (Codex → INV → Services, mirrored from Offerings_and_Pricing.md). No discounts mid-conversation.
 - Every money number has a record behind it.
 - Bass Surge, and anyone who represents or claims it, is off limits.
@@ -28,33 +29,46 @@ COCO Systems builds simple systems that small businesses, artists, organizations
 
 ## SOPs
 ### SOP 1 Daily loop: Daily money loop
-*When:* Every workday, about 90 minutes.
+*When:* Every workday, about 90 minutes, in one fresh chat.
 
-1. Open the Codex → QUEST → Today. The target is 10 asks and 5 warm-ups, under 20 DMs.
-2. Open the Codex → MAP → Due and work it top to bottom: replies, follow-ups, ready to DM, ready to warm up, then ready to follow.
-3. Ready to follow or warm up: do it in Instagram, then set the status in the lead card (Followed, then Warmed). Each one counts.
-4. Everyone you DM: open their Instagram profile and pick one real detail from it.
-5. Get a draft: in Claude or Duet's #pipeline, say "Draft a DM for @handle: [the detail]" (the coco-dm-drafter skill). Edit it until it sounds like you.
-6. Send it yourself in Instagram.
-7. Back in the Codex lead card, click +1 DM sent. It counts the ask and sets the next follow-up 3 days out.
-8. Someone replied? Set their status to Replied, then go to SOP 4.
-9. Stop at 10 asks for the day, and never go over 20 DMs.
-10. Before you stop, check QUEST → Today.
+1. Start a new chat in the 00 Hub project on the laptop's Claude app (it uses the built-in browser, which is signed in to Instagram). Paste the daily prompt below.
+2. Open the Codex → QUEST → Today. The target is 10 asks and 5 warm-ups, under 20 DMs.
+3. Work the chat's list in order: replies (SOP 4), follow-ups due (SOP 3), then new P1 and P2 warm-ups and first DMs (SOPs 2 and 3).
+4. You follow, like, comment, and send everything yourself. Edit each draft until it sounds like you.
+5. After each action, click its Codex button: Followed, Warmed, +1 DM sent, Replied, Quoted, or Log payment.
+6. Stop at 10 asks, and never go over 20 DMs.
+7. Before you stop: check QUEST → Today, say "log it" if anything was decided, then delete the chat.
 
 *Done when:* The daily quest shows cleared.
 
-### SOP 2 Find leads: Find and add leads
-*When:* When fewer than 30 leads sit in Followed, Warmed, or To DM, or once a week.
+**Daily chat prompt**
+- Paste this into a new chat in the 00 Hub project, on the laptop's Claude app:
+- Daily loop (Manifesto SOPs 1 to 4). Read the Manifesto and Codex STATE.md files and lead-inbox.md first.
+- 1. Replies: open my Instagram DMs in the built-in browser and list who replied since yesterday. Draft the simple plan (SOP 4) for anyone who bit, and a reply for everyone else.
+- 2. Follow-ups: list today's follow-ups from the Codex (3 messages max, then Unfollow) and draft each one.
+- 3. Qualify: take up to 30 links from the top of lead-inbox.md. Check each profile one page at a time and tier it P1, P2, P3, or skip, with the gap and the link that shows it. Add P1s and P2s to the Codex after I say yes; P3s and skips stay in the inbox.
+- 4. Warm-ups: for each new P1 and P2, pick 2 recent posts for me to like and draft 1 genuine comment, with no pitch, no link, and no mention of the gap.
+- 5. First DMs: draft DMs for today's P1s and for P2s I warmed yesterday, each opening with their specific gap.
+- I follow, like, comment, and send everything myself. Stop at 10 asks. End with the Codex buttons I need to click.
 
-1. Pick a seed: an account that already interacts with us.
-2. Open the seed's Following list (artists follow artists). Stop at 1,500 profiles per seed.
-3. Open profiles one at a time. Skip anyone on the skip list below.
-4. Before you keep one, check their site and every bio link for tools they already run. Posting about their operations doesn't mean they lack tools.
-5. Keep small creators and owner-operated shops with a clear gap: a dead or generic bio link, no real home page, or events coming up.
-6. Confirm the handle on their live profile, then Codex → MAP → Add lead: handle, name, city, type, priority, and the one detail you'll open with.
-7. Stop at 30 new leads per session.
+### SOP 2 Find leads: Capture and qualify leads
+*When:* Capture anytime. Qualify in the daily chat, up to 30 links at a time.
 
-*Done when:* 30 new leads on the board, or the seed is used up.
+1. Capture: paste links, or attach a .txt, in any chat in the 00 Hub project and say "inbox these." Claude adds them to lead-inbox.md (private, in the Hub) and drops duplicates and anyone already in the Codex.
+2. Harvest from seeds, accounts that already interact with us: copy links from a seed's Following list (artists follow artists). Stop at 1,500 profiles per seed.
+3. Qualify in the daily chat: Claude opens each profile one page at a time in the built-in browser, up to 30 per batch.
+4. Before tiering, Claude checks their site and every bio link for tools they already run, and confirms the handle on the live profile.
+5. For each lead, Claude writes down the gap with the link that shows it, whether they posted lately, their next date, and any tie to our network, then picks a tier (below).
+6. P1s and P2s go to the Codex (MAP → Add lead, or Claude commits them with your yes), with the gap in the notes. P3s stay in lead-inbox.md as backups. Skips stay there with the reason, so they don't come back.
+7. Work P3s only when the P1s and P2s run out.
+
+*Done when:* Every link in the batch has a tier and a home.
+
+**Tiers**
+- P1: a fit, a gap we fix, active with a date coming up, and a sign they'll pay (they pay for a rented link page, book paid gigs, or have a tie to our network). We're sure they'll use us.
+- P2: a fit and a gap, missing one P1 sign. One step from sure.
+- P3: a fit, but no visible gap yet, or quiet lately. Backups and filler.
+- When unsure, pick the lower tier and say why.
 
 **Skip list**
 - Bass Surge, or anyone who represents or claims it (a bio tag or co-hosting counts; sharing a bill doesn't). Blacklist them.
@@ -62,23 +76,25 @@ COCO Systems builds simple systems that small businesses, artists, organizations
 - No English anywhere (multilingual with English is fine).
 - Speed-dating accounts.
 - Family and personal contacts (no pitch, no nudges).
+- Accounts over about 15K followers are not P1 or P2.
 - Already on the board (the Codex refuses duplicates).
 
 **Faster sources**
 - Instagram's data export (Accounts Center → Download your information, JSON) gives full DM threads and saved posts without scrolling.
 - Exports show display names only, so confirm each handle on the live profile before adding it.
 
-### SOP 3 Outreach: Follow, warm up, DM, and follow up
-*When:* Every lead, in this order.
+### SOP 3 Outreach: Warm up, DM, and follow up
+*When:* Every P1 and P2, in this order.
 
-1. Day 1: follow them. Codex status → Followed (counts a follow).
-2. Day 1 or 2: like 2 of their posts and leave 1 genuine comment, with no pitch and no link. Status → Warmed (counts a warm-up).
-3. The next day, send the first DM (SOP 1, steps 4 to 7). Shape: greeting, one real detail, what I do, then a question about their workflow. No price and no link.
-4. No reply by the follow-up date: send one short nudge, then click +1 DM sent.
-5. They have a quote and went quiet: the next touch is a newly built promo page, not another text.
-6. Three DMs with no reply: they show under MAP → Due → Unfollow due. Unfollow and restrict them in Instagram, then set the status to Unfollow (temp block/restrict). Skip anyone marked Keep (exception).
+1. Follow them. Codex status → Followed (counts a follow).
+2. Warm up: like 2 recent posts and leave 1 genuine comment on an event or their work. Claude drafts it. No pitch, no link, and never their gap in public. Status → Warmed (counts a warm-up).
+3. First DM: P1s the same day as the warm-up; P2s the day after. Shape: greeting, their specific gap, what I do, then a question. No price and no link in the first message.
+4. Send it yourself, then click +1 DM sent. It counts the ask and sets the next follow-up 3 days out.
+5. No reply by the follow-up date: one short, new nudge (never a repeat of the last message), then +1 DM sent again.
+6. Three messages with no reply: unfollow and restrict them in Instagram, then set the status to Unfollow (temp block/restrict). They come back only in the quarterly blocked-list review. Skip anyone marked Keep (exception).
+7. They reply: status → Replied, then SOP 4.
 
-*Done when:* Every lead is either in a conversation or closed out.
+*Done when:* Every lead is in a conversation or closed out.
 
 **Voice**
 - "Hello [Name]" most of the time, "Hi" when replying, "Hey [Name]!" for businesses, and "Yo" rarely.
@@ -87,18 +103,32 @@ COCO Systems builds simple systems that small businesses, artists, organizations
 - Don't say "free." The first flyer can be "on the house."
 - Tattoo leads: "a place your clients can see it all, like an ol school binder of flash."
 
-### SOP 4 Close: Reply to quote to payment link
+### SOP 4 Close: From the bite to the deposit
 *When:* As soon as a lead replies. Answer within 1 hour when you can.
 
 1. Codex status → Replied (counts a reply).
 2. Find the real problem: what are they trying to do, and what do they already have (bio link, site, booking)?
-3. Offer the right rung of the ladder: $1 Link Check (entry for everyone), then a flyer (DJs or performers with an event), then a Quick Page or a link page on their own domain. Prices only from Codex → INV → Services.
-4. Bigger than a link page? Run SCOPE A CLIENT on this page, or ask Claude to scope it with coco-client-scoping. Send the scope sheet.
-5. Send the price and your payment link in one message. Under $50: 100% up front. $50 and up: $25 down, the rest on delivery. Status → Quoted (counts a quote and sets a follow-up 2 days out).
-6. No answer by the follow-up date: one nudge, then SOP 3, step 5.
-7. Money lands: SOP 7, then SOP 5.
+3. Pick the rung: the $1 Link Check (entry for everyone), a flyer (DJs or performers with an event), then a Quick Page or a link page on their own domain. Prices only from the menu.
+4. Send the simple plan below in one message: what they get, the price, the timeline, what you need from them, and the payment link. Status → Quoted (counts a quote and sets a follow-up 2 days out).
+5. Bigger than a link page? Run SCOPE A CLIENT on this page (or coco-client-scoping) and send the scope sheet instead.
+6. We build only after the deposit lands (SOP 7, then SOP 5). No new free builds.
+7. Quiet after the plan: one nudge, then show one sample we've already built, labeled as a concept. After that, SOP 3's three-message rule applies.
 
-*Done when:* Paid, or a clear no.
+*Done when:* The deposit is in, or a clear no.
+
+**Simple plan (one message, first person)**
+- "Here's the plan for your [item]:"
+- "You get: [the menu line, e.g. a link page on your own domain with your links and socials, and 2 rounds of changes]."
+- "Price: $[menu price]. [Under $50: paid up front. $50 and up: $25 to start, the rest when it's live.]"
+- "Timeline: live within [48 hours for a Quick Page, 72 hours for a link page] of getting your photo and links."
+- "I need: your logo or a photo, the links you want, and a color or vibe."
+- "To start, send the [payment or deposit] to Venmo @CRMCOCO as a purchase."
+- Creators whose pages link to adult content: swap the Venmo line for Zelle or a Stripe link.
+
+**Samples and portfolio**
+- Samples we built before a deposit become prototypes and portfolio work.
+- Show them as concepts, never as client work.
+- A person's name or brand goes into public portfolio work only with their written OK.
 
 **If they push on price**
 - Hold the menu. Never discount mid-conversation.
@@ -130,10 +160,11 @@ COCO Systems builds simple systems that small businesses, artists, organizations
 
 1. Before you touch anything, screen-record their current page or link-in-bio. That's the before shot for later.
 2. Send the intake questions below in one message (a $25 Quick Page uses the short list at the end) and save the answers in the client's folder.
-3. Build on the client's own GitHub Pages or Cloudflare Pages account (Hosting and delivery, below). Claude builds; you review. Quick Page cap: 14 minutes, target 10, counted from when you have everything in hand. Note the real time.
-4. Run the build checklist below.
-5. Send the preview. Quick Page gets 1 round of changes; link pages and builds get 2.
-6. Done: SOP 6.
+3. Define their look: a short look brief from their posts and links (palette, type, mood, links, and dates). The DJ Rojas brief in 02 is the model.
+4. Build on the client's own GitHub Pages or Cloudflare Pages account (Hosting and delivery, below). Claude builds; you review. Quick Page cap: 14 minutes, target 10, counted from when you have everything in hand. Note the real time.
+5. Run the build checklist below.
+6. Send the preview. Quick Page gets 1 round of changes; link pages and builds get 2.
+7. Done: SOP 6.
 
 *Done when:* The client approves the preview.
 
