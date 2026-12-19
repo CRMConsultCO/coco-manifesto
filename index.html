@@ -17,7 +17,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COCO.SYS // Manifesto v2</title>
+<title>COCO.SYS // Manifesto v2.3</title>
 <script>
 /* ===================== GUIDE DATA (replaced on resync) ===================== */
 const GUIDE = {
@@ -79,14 +79,14 @@ const GUIDE = {
    "examples": "Link Check ($1), Quick Page ($25), Flyer ($15\u2013$20), Link page ($50)",
    "scope_sheet": "No \u2014 the menu line is the scope",
    "attorney": "No",
-   "care": "Yes, mention once (Supporter $1/mo, Care $25/mo)"
+   "care": "Yes, mention once (Supporter $1/mo, Care $35/mo)"
   },
   {
    "tier": "1 \u2014 Custom-light",
    "examples": "Custom page (from $150), one-page business site (from $295), GBP cleanup ($125), review tools ($95\u2013$195), booking ($295)",
    "scope_sheet": "Yes \u2014 Scope Sheet, one page",
    "attorney": "No",
-   "care": "Yes (Care $25/mo or Full service $50/mo)"
+   "care": "Yes (Care $35/mo or Full service $50/mo)"
   },
   {
    "tier": "2 \u2014 System build",
@@ -170,6 +170,10 @@ const MISSION = {
   [
    "Duet, Notion, and Google",
    "Helpers for quality of life. Never the only copy of anything."
+  ],
+  [
+   "Client records (private)",
+   "client-roster.md in the Hub project. Never in the Codex or the Manifesto, which are public."
   ]
  ],
  "rules": [
@@ -294,6 +298,28 @@ const SOPS = [
      "Point at a real example of someone's hub living on another company's subdomain: if that company changes its prices or goes down, so does their page.",
      "Don't promise what we can't own, like a platform's brand-deal marketplace."
     ]
+   },
+   {
+    "name": "Upsells (offer once, after the yes)",
+    "items": [
+     "Own domain: \"Want it on your own domain? It's $25 more, registered in your name. The domain runs about $20 a year.\"",
+     "Booking: \"Want a booking button so people can book you straight from it? It's $25.\"",
+     "Local business: \"Want a review link and a QR card for the counter? It's $95.\"",
+     "Quick Page later: they pay the $25 difference and move to their own domain.",
+     "Track how often an upsell lands. The target, still a guess to test, is 30% or more."
+    ]
+   },
+   {
+    "name": "System builds (Tier 2 and up)",
+    "items": [
+     "Discovery is a paid engagement, not a free estimate.",
+     "Ask: what's the workflow today, from first contact to paid?",
+     "Ask: which tools do they already pay for, and who uses them day to day?",
+     "Ask: where does the data live now (paper, spreadsheets, texts, or memory), and who touches it?",
+     "Ask: what one thing, automated, would save the most time or catch the most mistakes?",
+     "Ask: who approves what, and at which stage? Get one decision-maker's name.",
+     "Tier 2 needs a written SOW. Fix the old SOW template before using it (Codex side quest)."
+    ]
    }
   ]
  },
@@ -303,8 +329,8 @@ const SOPS = [
   "when": "Only after the payment or deposit lands.",
   "steps": [
    "Before you touch anything, screen-record their current page or link-in-bio. That's the before shot for later.",
-   "Send the intake questions below in one message and save the answers in the client's folder.",
-   "Build on the client's own GitHub Pages or Cloudflare Pages account. Claude builds; you review. Quick Page cap: 14 minutes, target 10. Note the real time.",
+   "Send the intake questions below in one message (a $25 Quick Page uses the short list at the end) and save the answers in the client's folder.",
+   "Build on the client's own GitHub Pages or Cloudflare Pages account (Hosting and delivery, below). Claude builds; you review. Quick Page cap: 14 minutes, target 10, counted from when you have everything in hand. Note the real time.",
    "Run the build checklist below.",
    "Send the preview. Quick Page gets 1 round of changes; link pages and builds get 2.",
    "Done: SOP 6."
@@ -321,7 +347,8 @@ const SOPS = [
      "Domain: do you have one, and who has the login",
      "Deadline or event date the page has to be live for",
      "Who approves the page and how they want to give feedback",
-     "Anything private that must stay off the page"
+     "Anything private that must stay off the page",
+     "Quick Page only: the name to show, the template, one photo, up to 6 links, an accent color, and the *.pages.dev address they want. Creators also confirm they're 18 or older."
     ]
    },
    {
@@ -349,7 +376,64 @@ const SOPS = [
      "Use free CC0 asset packs (Kenney, KayKit) before hand-coding shapes. They look better and use less of the plan.",
      "3D on our pages uses unlit materials (MeshBasicMaterial; in Blender, an Emission shader so the export stays unlit). Lit materials with no light render black.",
      "If a look reads as generic AI (a default purple glow, fireflies, gradients everywhere), rework it with flat, specific choices.",
-     "Static first. Add a backend only where I can read what it saves."
+     "Static first. Add a backend only where I can read what it saves.",
+     "Read the live system before proposing changes.",
+     "Build and test in small steps.",
+     "Deliver complete drop-in files, not partial patches.",
+     "Flag anything uncertain or contradictory instead of quietly picking an answer."
+    ]
+   },
+   {
+    "name": "Hosting and delivery",
+    "items": [
+     "$25 Quick Page: Cloudflare Pages in the client's own account (Workers & Pages → Create → Pages → Upload assets). Live on *.pages.dev, not a preview link. Check that the client is the project owner.",
+     "$50 link page: GitHub Pages in the client's own GitHub account. Edit only the template's CONFIG block. They add a CNAME (or A records) at their registrar; DNS can take minutes to about 24 hours.",
+     "If we created an account for them, make them the owner and write down the transfer.",
+     "They add COCO as a collaborator or share access through a password manager. Logins stay with the client.",
+     "Pages that link to adult content: Cloudflare Pages in the client's account, never COCO's GitHub. Confirm they're 18 or older first, and hold any order that needs an 18+ gate until the gate exists.",
+     "Copy their email DNS records (MX, SPF, and DKIM) before changing any DNS.",
+     "Timeline, in writing: Quick Page 48 hours, link page 72 hours, builds by the SOW milestones."
+    ]
+   },
+   {
+    "name": "Moving a client's data",
+    "items": [
+     "Test the import on a copy.",
+     "The client checks 10 rows and signs off.",
+     "Then do the final import. Never edit their only copy."
+    ]
+   },
+   {
+    "name": "Security basics",
+    "items": [
+     "Two-step login on every account we set up.",
+     "Secrets go in Apps Script's Script Properties or the host's secret settings, never in code or docs.",
+     "No public admin pages, and no \"anyone with the link can edit.\"",
+     "Test that a backup actually restores.",
+     "Keep an access record: who has access to what.",
+     "If something goes wrong, tell the client the same day."
+    ]
+   },
+   {
+    "name": "GBP cleanup ($125)",
+    "items": [
+     "Ask for manager-level access. Never ask for their Google password.",
+     "Confirm hours, services, and the description with the client (or their site) before you start.",
+     "Keep the business name, address, and phone identical everywhere; local search depends on it.",
+     "Only turn on attributes the client confirms are true. Never assume.",
+     "Don't bill the full $125 as done until the listing is live and editable.",
+     "When you're done, the client can still log in and edit. Nobody is locked out.",
+     "Out of scope: replying to old reviews, review campaigns (the $95 and $195 offers), ongoing Google Posts, and suspended listings.",
+     "Google's details (verification time, the description length limit, and Posts expiring) were checked in October. Check them again before relying on them."
+    ]
+   },
+   {
+    "name": "Review links ($95 and $195)",
+    "items": [
+     "Never add a \"how was your visit?\" step that sends happy customers to Google and unhappy ones to a private form. That's review gating.",
+     "Never offer a discount, prize, or anything of value for a review.",
+     "Get the link from their Business Profile: \"Get more reviews\" or \"Ask for reviews.\"",
+     "Give unhappy customers a direct way to call or message instead."
     ]
    }
   ]
@@ -359,9 +443,11 @@ const SOPS = [
   "name": "Deliver and hand off",
   "when": "Right after the client approves.",
   "steps": [
-   "Collect the balance before handing over the keys (SOP 7).",
+   "Collect the balance before handing over the keys (SOP 7). Link pages go live on their own domain only after the final payment.",
    "Send the handoff doc below.",
    "Tick through SCOPE A CLIENT → Handoff on this page.",
+   "Builds: give a 10-minute walkthrough.",
+   "Remove COCO's access unless they're on a Care plan, and write down what you removed.",
    "Ask for written permission to show the work in our marketing.",
    "Ask when they want the before/after posted. Some clients want to wait for their own promo first.",
    "Mention the care plan once. Don't push it.",
@@ -377,7 +463,22 @@ const SOPS = [
      "How to change a link or swap a photo, in plain steps",
      "Logins stay with the client; nothing kept by COCO Systems",
      "What maintenance covers, if they choose it",
-     "Who to contact and how fast to expect a reply"
+     "Who to contact and how fast to expect a reply",
+     "Where each secret is stored, never the value itself",
+     "Known limitations and open items",
+     "A change log",
+     "Who supports it from here (you, a care plan, or no one), said plainly",
+     "Check every line directly before sending it, not from memory. The handoff doc is a deliverable; list it in the SOW."
+    ]
+   },
+   {
+    "name": "After handoff",
+    "items": [
+     "Covered free: anything my work broke, within 14 days of handoff.",
+     "Day 7: check in.",
+     "Builds: check they're using it at day 30.",
+     "Ask for a testimonial in their real words (GUESTBOOK.EXE).",
+     "We never take payments for a client's content, and never host explicit content."
     ]
    }
   ]
@@ -387,8 +488,9 @@ const SOPS = [
   "name": "Get paid and log it",
   "when": "Every time money moves.",
   "steps": [
-   "Send one payment link: the Venmo business profile @CRMCOCO (live since 12/3), marked as a purchase, with \"COCO Systems: [offer]\" in the note. Creators whose pages link to adult content pay by Zelle or a Stripe link, never Venmo or PayPal.",
+   "Send one payment link: the Venmo business profile @CRMCOCO (live since 12/3), marked as a purchase, with \"COCO Systems: [offer]\" in the note. Creators whose pages link to adult content pay by Zelle or a Stripe link, never Venmo or PayPal. Never a personal Venmo, and never Apple Cash.",
    "When money lands, log it the same day: Codex → MAP → the lead → type the amount → Log payment. It marks them Paid and counts the payment and the dollars.",
+   "Note the rate type in the lead's notes: Standard, First job, or Friends and family (rates are on the menu).",
    "Deposit only? Set the lead's follow-up date to the delivery date so the balance shows in Due.",
    "Late payment: ask Claude for a reminder draft (coco-dm-drafter or small-business:invoice-chase). You send it.",
    "Friday: export the log (SOP 8) so the money shows on every device."
@@ -1052,7 +1154,7 @@ const TOOLS = {
       el("list").innerHTML = html || "<div class=\"empty\">No entries match \"" + esc(S.q) + "\".</div>";
       const sel = current.find(it => it.id === S.sel[key()]);
       el("detail").innerHTML = guideItemHtml(sel);
-      el("foot").innerHTML = "<span>MANIFESTO v2 \u00b7 updated " + esc(MANIFESTO_UPDATED) + "</span><span>Workflows live here. Progress lives in the Codex. The decision log wins on prices and rules.</span>";
+      el("foot").innerHTML = "<span>MANIFESTO v2.3 \u00b7 updated " + esc(MANIFESTO_UPDATED) + "</span><span>Workflows live here. Progress lives in the Codex. The decision log wins on prices and rules.</span>";
     } else {
       renderScopeList();
       el("detail").innerHTML = renderScopeDetail();
