@@ -1,0 +1,24 @@
+name: Refresh STATE.md
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["STATE.md"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_state.py
+      - name: Commit STATE.md if it changed
+        run: |
+          if ! git diff --quiet -- STATE.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add STATE.md
+            git commit -m "Refresh STATE.md"
+            git pull --rebase
+            git push
+          fi
