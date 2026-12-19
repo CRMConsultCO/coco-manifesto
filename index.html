@@ -329,12 +329,27 @@ const SOPS = [
     "items": [
      "Intake answers saved in the client's folder",
      "Page built on the client's own Cloudflare Pages or GitHub Pages account",
-     "Links tested on a phone and a laptop",
+     "Every changed page tested on a phone and a laptop, even for text-only changes",
      "Images compressed and given alt text",
      "Domain or subdomain connected, with HTTPS on",
      "Client preview sent; changes made in the included rounds",
      "Final check: no test text, no broken links, and the page loads fast",
-     "No new packages or CDN scripts unless pinned and checked. Look up any package an AI suggests on its official registry before using it."
+     "No new packages or CDN scripts unless pinned and checked. Look up any package an AI suggests on its official registry before using it.",
+     "Built on a preview branch or preview link first. Nothing merges to main or moves to the real domain without my yes.",
+     "Full-screen sections use 100svh, not 100vh, with overflow-x: hidden. Checked at phone width and in Instagram's in-app browser.",
+     "Every contact path (email, form, or DM) reaches an inbox I can read today.",
+     "Domain or brand change: searched the whole repo for the old name, including robots.txt, sitemap.xml, scripts, and files nothing links to."
+    ]
+   },
+   {
+    "name": "Build habits",
+    "items": [
+     "One chat per build or narrow thread. End each with a summary to paste into the next chat.",
+     "Start from the client's real assets and live copy. No guessed placeholders.",
+     "Use free CC0 asset packs (Kenney, KayKit) before hand-coding shapes. They look better and use less of the plan.",
+     "3D on our pages uses unlit materials (MeshBasicMaterial; in Blender, an Emission shader so the export stays unlit). Lit materials with no light render black.",
+     "If a look reads as generic AI (a default purple glow, fireflies, gradients everywhere), rework it with flat, specific choices.",
+     "Static first. Add a backend only where I can read what it saves."
     ]
    }
   ]
@@ -395,7 +410,7 @@ const SOPS = [
   "done": "Monday's top 3 are written down and the log is committed."
  }
 ];
-/* Lessons from past chats (12/18), from each chat's summary. Each one changed an SOP. */
+/* Lessons from past chats (12/18), from each chat's summary, including the 02 build chats. Each one changed an SOP. */
 const LESSONS = [
  {
   "chat": "Komi.io competitor analysis",
@@ -459,6 +474,55 @@ const LESSONS = [
   "worked": "The brand guide, the voice, \"peers\" not \"competitors,\" and homage-only visuals.",
   "missed": "The first voice direction was too soft, and outside-LLM captions overclaimed.",
   "changed": "Rules live in content-creation-brand-guide.md, used by the content skill."
+ },
+ {
+  "chat": "Low Poly Menu (IT Drive-Thru)",
+  "kind": "Build chat",
+  "worked": "Free CC0 low-poly packs (Kenney, KayKit) replaced hand-placed shapes, and flat unlit materials fixed a cockpit that rendered black.",
+  "missed": "The car movement, the whole point of the sketch, was missing until you flagged it, and hand-placing shapes burned usage.",
+  "changed": "SOP 5 → Build habits: asset packs first, unlit 3D, and one chat per thread."
+ },
+ {
+  "chat": "Kawaii Y2K homepage design (Mahalo v6)",
+  "kind": "Build chat",
+  "worked": "Building on a preview branch kept mahalowubz.com untouched, and the claw game was tested in a headless browser.",
+  "missed": "The first look read as generic AI, the first claw pass was weak, and one message was misread as a screenshot request.",
+  "changed": "SOP 5 → Build checklist (preview branch first) and Build habits (rework anything that reads as generic AI)."
+ },
+ {
+  "chat": "Home services website setup",
+  "kind": "Build chat",
+  "worked": "Traced the mobile gutter to its real cause: 100vh sections miscalculate in in-app browsers like Instagram's.",
+  "missed": "The first rounds fixed symptoms before the root cause.",
+  "changed": "SOP 5 → Build checklist: 100svh, overflow-x: hidden, and a check in Instagram's in-app browser."
+ },
+ {
+  "chat": "COCO Systems domain cutover",
+  "kind": "Build chat",
+  "worked": "Found every hardcoded old-domain link and kept the email records intact through the move.",
+  "missed": "The header and email fix found 12/4 sat unpushed for two weeks, and an early CNAME swap took the site down before a redirect existed.",
+  "changed": "SOP 5 → Build checklist: a whole-repo sweep for the old name, and a phone check on every changed page."
+ },
+ {
+  "chat": "Web form lead-intake pipeline",
+  "kind": "Build chat",
+  "worked": "A $0 form we own, with a throttle, an archive tab, and a privacy note.",
+  "missed": "It saves through an Apps Script on the Workspace account, which is now suspended, and the page shows success even when a send fails.",
+  "changed": "SOP 5 → Build checklist: every contact path reaches an inbox I can read today."
+ },
+ {
+  "chat": "INSAN3 Link Site (WARD3)",
+  "kind": "Build chat",
+  "worked": "One structural idea (the links as an admissions form) made the concept cheap to build and memorable, and it became a working outreach sample.",
+  "missed": "It was described to leads as a client build, and INSAN3 never replied.",
+  "changed": "MISSION → Hard rules: a concept is never called a client."
+ },
+ {
+  "chat": "Wubz V2 domain setup and Puffy.jp-style site design (Mahalo v2 and v3)",
+  "kind": "Build chat",
+  "worked": "v3 used her real assets and copy, borrowed only puffy.jp's structure, and went live on mahalowubz.com through Cloudflare Pages.",
+  "missed": "v1 used a guessed palette, and v2 was scrapped the same night it shipped.",
+  "changed": "SOP 5 → Build habits: start from the client's real assets and live copy."
  }
 ];
 const TOOLS = {
@@ -816,7 +880,7 @@ const TOOLS = {
       text: [p.name, p.when, p.steps.join(" "), p.done].join(" ") })]
       .concat((p.refs || []).map((r, j) => item({ id: "sop" + i + "r" + j, title: r.name, meta: r.items.length + " items", html: "<h2>" + esc(r.name) + "</h2>" + ul(r.items), text: r.name + " " + r.items.join(" ") })));
   });
-  SV["Lessons"] = () => LESSONS.map((l, i) => item({ id: "les" + i, group: l.kind === "One-off" ? "One-off chats" : "Role chats", title: l.chat, meta: l.kind,
+  SV["Lessons"] = () => LESSONS.map((l, i) => item({ id: "les" + i, group: l.kind === "One-off" ? "One-off chats" : l.kind === "Build chat" ? "Build chats (02)" : "Role chats", title: l.chat, meta: l.kind,
     html: "<h2>" + esc(l.chat) + "</h2><p class=\"note\">" + esc(l.kind) + " \u00b7 lessons from the chat's summary, 12/18</p>" + kv([["What worked", l.worked], ["What didn't", l.missed], ["What changed", l.changed]]),
     text: [l.chat, l.kind, l.worked, l.missed, l.changed].join(" ") }));
   const DU = TOOLS.duet;
