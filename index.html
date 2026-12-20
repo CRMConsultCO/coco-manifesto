@@ -145,7 +145,7 @@ const GUIDE = {
  "why": "Four months, one real sale (BnP, $110 quoted). That's not a pricing problem or a tooling problem \u2014 every engagement so far has been scoped out loud, from scratch, under pressure, which is also exactly how the 11/30 domain fire turned into an hours-long argument instead of a 10-minute fix. This doc is the fixed reference so scoping a client stops being a live negotiation with yourself and starts being a lookup. It fixes process friction, not pipeline volume \u2014 lead volume and outreach cadence are already running systems (lead-tracking-sop.md); this is what happens after a lead says yes."
 };
 const GUIDE_SYNCED = "2026-12-17T17:30-07:00";
-const MANIFESTO_UPDATED = "2026-12-18";
+const MANIFESTO_UPDATED = "2026-12-20";
 /* v2 (2026-12-17): the Manifesto holds the mission and every workflow (SOPs). Progress lives in the Codex. */
 const MISSION = {
  "mission": "COCO Systems builds simple systems that small businesses, artists, organizations, and clubs own outright: link pages, sites, booking, reviews, and lightweight CRMs. Enterprise-quality operations at a custom price, with full ownership handed over.",
@@ -157,7 +157,7 @@ const MISSION = {
   ],
   [
    "Codex",
-   "Where we are: leads, the Due list, quests, XP, and money. https://crmconsultco.github.io/coco-codex/"
+   "Where we are: the TODAY board (Habits, Dailies, To-Dos, and Rewards), leads, the Due list, quests, XP, and money. Log it on one device, the Moto G 2025. https://crmconsultco.github.io/coco-codex/"
   ],
   [
    "Decision log (Claude Project)",
@@ -165,7 +165,11 @@ const MISSION = {
   ],
   [
    "Claude",
-   "Builds, DM drafts (coco-dm-drafter), scoping (coco-client-scoping), and the Friday regroup (coco-regroup)."
+   "Builds, DM drafts (coco-dm-drafter), scoping (coco-client-scoping), and the Sunday regroup (coco-regroup)."
+  ],
+  [
+   "Habitica (personal)",
+   "Daily life only: body, home, family, and money habits. Everything COCO Systems is tracked in the Codex."
   ],
   [
    "Duet, Notion, and Google",
@@ -194,18 +198,46 @@ const SOPS = [
  {
   "tab": "1 Daily loop",
   "name": "Daily money loop",
-  "when": "Every workday, about 90 minutes, in one fresh chat.",
+  "when": "Every workday at 7:30 am, about 90 minutes, in one fresh chat. Afternoon block 1:30 to 5:30 pm.",
   "steps": [
    "Start a new chat in the 00 Hub project on the laptop's Claude app (it uses the built-in browser, which is signed in to Instagram). Paste the daily prompt below.",
-   "Open the Codex → QUEST → Today. The target is 10 asks and 5 warm-ups, under 20 DMs.",
+   "Open the Codex on the Moto G 2025 → TODAY → Dailies. The target is 10 asks and 5 warm-ups, under 20 DMs. \"Open MAP → Due\" on the money-loop card jumps to the list.",
    "Work the chat's list in order: replies (SOP 4), follow-ups due (SOP 3), then new P1 and P2 warm-ups and first DMs (SOPs 2 and 3).",
    "You follow, like, comment, and send everything yourself. Edit each draft until it sounds like you.",
    "After each action, click its Codex button: Followed, Warmed, +1 DM sent, Replied, Quoted, or Log payment.",
    "Stop at 10 asks, and never go over 20 DMs.",
-   "Before you stop: check QUEST → Today, say \"log it\" if anything was decided, then delete the chat."
+   "Before you stop: check TODAY → Dailies, say \"log it\" if anything was decided, then delete the chat."
   ],
   "done": "The daily quest shows cleared.",
   "refs": [
+   {
+    "name": "Workday blocks",
+    "items": [
+     "7:30 to 9:00 am: this loop.",
+     "9:00 am to 1:00 pm: hands-on labor outside COCO Systems. No COCO work in this block.",
+     "1:30 pm: one side quest (TODAY → Dailies). Pick the top P1 in TODAY → To-Dos; starting it counts.",
+     "2:00 pm: create something small for 20 minutes.",
+     "3:00 pm: Instagram post (Content, below).",
+     "Then builds and client work until 5:30 pm."
+    ]
+   },
+   {
+    "name": "The Codex TODAY board",
+    "items": [
+     "Habits: tap + when it happens (follows, warm-ups, asks, replies, quotes, jobs delivered, payments). Working a lead in MAP counts these for you, so tap only what you didn't log there.",
+     "Dailies: the money loop, side quest, create, and post, with the weekly quest under them.",
+     "To-Dos: every side quest as a check-off (15 XP each), plus a box for your own work to-dos.",
+     "Rewards: the next level and the real rewards that unlock at $500 and $1,000 collected.",
+     "Everything saves in the browser on the Moto G 2025. The Sunday export (SOP 8) backs it up so Abraxas shows the same level."
+    ]
+   },
+   {
+    "name": "Content",
+    "items": [
+     "Instagram content is COCO Systems work: a laptop shot of you, or a screen recording of build progress.",
+     "Labor and photography outside COCO Systems are not post material for the business account."
+    ]
+   },
    {
     "name": "Daily chat prompt",
     "items": [
@@ -538,21 +570,21 @@ const SOPS = [
    "Note the rate type in the lead's notes: Standard, First job, or Friends and family (rates are on the menu).",
    "Deposit only? Set the lead's follow-up date to the delivery date so the balance shows in Due.",
    "Late payment: ask Claude for a reminder draft (coco-dm-drafter or small-business:invoice-chase). You send it.",
-   "Friday: export the log (SOP 8) so the money shows on every device."
+   "Sunday: export the log (SOP 8) so the money shows on every device."
   ],
   "done": "The Codex header shows the new total."
  },
  {
   "tab": "8 Weekly reset",
-  "name": "Friday reset",
-  "when": "Fridays, about 20 minutes.",
+  "name": "Sunday reset",
+  "when": "Sundays, about 30 minutes, as a passenger on the Sunday drive. Weeks run Monday to Sunday, so this closes the week.",
   "steps": [
-   "Codex → QUEST → This week: read the numbers.",
+   "Codex → TODAY → Dailies → Weekly quest: read the numbers.",
    "In Claude, say \"Regroup\" (the coco-regroup skill). Take the top 3 moves for Monday.",
    "Clear one open decision from Codex → DATA → Side Quests (it's a weekly quest).",
-   "Codex → QUEST → Log → Export xp-log.json.",
+   "On the Moto G 2025: Codex → QUEST → Log → Export xp-log.json. It now carries quest numbers, lead edits, side-quest check-offs, and your own to-dos.",
    "github.com/CRMConsultCO/coco-codex → Add file → Upload files → drop in xp-log.json → Commit changes. Or ask Claude to commit it.",
-   "Last Friday of the month: the backup routine (TOOLS → Routines)."
+   "Last Sunday of the month: the backup routine (TOOLS → Routines)."
   ],
   "done": "Monday's top 3 are written down and the log is committed."
  }
@@ -599,7 +631,7 @@ const LESSONS = [
   "kind": "Role chat",
   "worked": "Fixed the domains, built the Codex and Manifesto, and logged the standing decisions.",
   "missed": "Long sessions re-arguing settled items and chasing loose ends instead of cash.",
-  "changed": "Replaced by the coco-regroup skill and SOP 8 (one Friday pass, top 3 moves)."
+  "changed": "Replaced by the coco-regroup skill and SOP 8 (one Sunday pass, top 3 moves)."
  },
  {
   "chat": "Insta Lead Incantor",
@@ -789,14 +821,14 @@ const TOOLS = {
  ],
  "routines": [
   {
-   "name": "Friday wrap",
-   "when": "Fridays, late afternoon",
+   "name": "Sunday wrap",
+   "when": "Sundays, during the drive",
    "how": "Optional Duet routine in Everything. It asks for this week's QUEST numbers and gives the top 3 moves for Monday. It never sends anything to leads.",
    "fallback": "SOP 8 by hand."
   },
   {
    "name": "Month-end backup",
-   "when": "Last Friday of each month",
+   "when": "Last Sunday of each month",
    "how": "Export xp-log.json from the Codex, plus client folders and templates, into one dated folder in a private GitHub repo and a copy on the laptop. Claude can commit it when you ask.",
    "fallback": "Copy the same files to an external drive."
   }
@@ -1016,7 +1048,7 @@ const TOOLS = {
     "Mission": () => [item({ id: "mi", title: "Mission", meta: "", html: "<h2>Mission</h2><p>" + esc(MISSION.mission) + "</p><h3>Right now</h3><p>" + esc(MISSION.goal) + "</p>", text: MISSION.mission + " " + MISSION.goal })],
     "The money path": () => [item({ id: "path", title: "The money path", meta: "A to B to C", html: "<h2>The money path</h2><p>Every dollar moves through the same SOPs, in this order:</p>" +
       ol(["2 Find leads", "3 Outreach", "4 Close", "7 Get paid", "5 Build", "6 Hand off"].map(t => { const p = SOPS.find(x => x.tab === t); return "SOP " + t + ": " + p.name + ". " + p.when; })) +
-      "<p>Around it: <b>SOP 1</b> every workday and <b>SOP 8</b> every Friday. Track every step in the Codex.</p>", text: "money path " + SOPS.map(p => p.name).join(" ") })],
+      "<p>Around it: <b>SOP 1</b> every workday and <b>SOP 8</b> every Sunday. Track every step in the Codex.</p>", text: "money path " + SOPS.map(p => p.name).join(" ") })],
     "Where things live": () => [item({ id: "homes", title: "Where things live", meta: "", html: "<h2>Where things live</h2>" + kv(MISSION.homes), text: MISSION.homes.map(r => r.join(" ")).join(" ") })],
     "Hard rules": () => [item({ id: "rules", title: "Hard rules", meta: MISSION.rules.length + " rules", html: "<h2>Hard rules</h2>" + ol(MISSION.rules), text: MISSION.rules.join(" ") })]
   };
@@ -1199,7 +1231,7 @@ const TOOLS = {
       el("list").innerHTML = html || "<div class=\"empty\">No entries match \"" + esc(S.q) + "\".</div>";
       const sel = current.find(it => it.id === S.sel[key()]);
       el("detail").innerHTML = guideItemHtml(sel);
-      el("foot").innerHTML = "<span>MANIFESTO v2.4 \u00b7 updated " + esc(MANIFESTO_UPDATED) + "</span><span>Workflows live here. Progress lives in the Codex. The decision log wins on prices and rules.</span>";
+      el("foot").innerHTML = "<span>MANIFESTO v2.5 \u00b7 updated " + esc(MANIFESTO_UPDATED) + "</span><span>Workflows live here. Progress lives in the Codex. The decision log wins on prices and rules.</span>";
     } else {
       renderScopeList();
       el("detail").innerHTML = renderScopeDetail();
